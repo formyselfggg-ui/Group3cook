@@ -1,18 +1,22 @@
-@extends('layouts.admin')
+@extends('layouts.admin-management')
 
 @section('title', ($user->exists ? 'Edit account' : 'New account').' · DASURECO')
 
-@section('content')
-<div class="flex flex-col gap-6">
-    <section>
-        <a class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800" href="{{ route('admin.users.index') }}">
+@section('managementHeader')
+    <section class="admin-page-hero admin-page-heading">
+        <div>
+            <p class="admin-page-eyebrow">System administration</p>
+            <h1 class="admin-page-title">{{ $user->exists ? 'Edit account' : 'Create account' }}</h1>
+            <p class="admin-page-description">{{ $user->exists ? 'Update the account details, role and access status.' : 'Create a new account and assign the role that matches the person’s responsibilities.' }}</p>
+        </div>
+        <a class="admin-secondary-action h-10 self-end" href="{{ route('admin.users.index') }}">
             <span aria-hidden="true">←</span> Back to user accounts
         </a>
-        <h1 class="mt-3 text-3xl font-semibold tracking-[-.045em] text-slate-900 sm:text-4xl">{{ $user->exists ? 'Edit account' : 'Create account' }}</h1>
-        <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">{{ $user->exists ? 'Update the account details, role and access status.' : 'Create a new account and assign the role that matches the person’s responsibilities.' }}</p>
     </section>
+@endsection
 
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+@section('managementContent')
+    <section class="admin-surface overflow-hidden">
         <form class="grid gap-4 px-5 py-5 sm:grid-cols-2 sm:px-6" method="POST" action="{{ $user->exists ? route('admin.users.update', $user) : route('admin.users.store') }}">
             @csrf
             @if ($user->exists)
@@ -49,12 +53,11 @@
             </label>
 
             <div class="flex flex-wrap items-center gap-3 sm:col-span-2">
-                <button class="inline-flex h-11 items-center justify-center rounded-xl bg-emerald-600 px-5 text-sm font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" type="submit">
+                <button class="admin-primary-action inline-flex h-11 items-center justify-center px-5 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" type="submit">
                     {{ $user->exists ? 'Save account' : 'Create account' }}
                 </button>
-                <a class="inline-flex h-11 items-center justify-center rounded-xl border border-slate-300 bg-white px-5 text-sm font-bold text-slate-600 transition hover:bg-slate-50" href="{{ route('admin.users.index') }}">Cancel</a>
+                <a class="admin-secondary-action h-11 px-5" href="{{ route('admin.users.index') }}">Cancel</a>
             </div>
         </form>
     </section>
-</div>
 @endsection

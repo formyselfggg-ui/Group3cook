@@ -7,9 +7,9 @@
     <title>@yield('title', 'DASURECO Operations')</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800 antialiased">
+<body class="min-h-screen font-sans text-slate-800 antialiased @yield('workspaceBackground', 'bg-slate-50')">
     <div class="flex min-h-screen flex-col">
-        <header class="sticky top-0 z-20 border-b border-emerald-500/20 bg-gradient-to-r from-slate-950 via-[#0a261e] to-slate-950 text-white shadow-[0_4px_20px_rgba(15,23,42,0.15)] backdrop-blur">
+        <header class="sticky top-0 z-20 border-b text-white @yield('workspaceHeader', 'border-emerald-500/20 bg-gradient-to-r from-slate-950 via-[#0a261e] to-slate-950 shadow-[0_4px_20px_rgba(15,23,42,0.15)] backdrop-blur')">
             <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
                 <a class="flex min-w-0 items-center gap-3 font-semibold tracking-tight text-white" href="{{ $__env->yieldContent('homeRoute', route('field.dashboard')) }}">
                     <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-400/30">
@@ -26,7 +26,7 @@
                     </div>
                     @yield('avatar')
                     @include('partials.notification-bell')
-                    <a class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400" href="{{ route('profile.edit') }}">Profile settings</a>
+                    <a class="rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 @yield('workspaceProfileAction', 'border-white/15 bg-white/5 text-slate-200 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-emerald-400')" href="{{ route('profile.edit') }}">Profile settings</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400" type="submit">Sign out</button>

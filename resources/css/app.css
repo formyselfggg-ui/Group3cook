@@ -23,6 +23,133 @@
 }
 
 @layer components {
+    .admin-surface {
+        @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+    }
+
+    .admin-primary-action {
+        @apply rounded-lg bg-emerald-800 font-semibold text-white shadow-sm hover:bg-emerald-900;
+    }
+
+    .admin-secondary-action {
+        @apply inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 focus-visible:outline-emerald-700;
+    }
+
+    .admin-page-hero {
+        @apply relative isolate overflow-hidden rounded-2xl bg-linear-to-r from-slate-950 via-emerald-950 to-slate-950 p-7 text-white shadow-md;
+    }
+
+    .admin-page-hero::before,
+    .admin-page-hero::after {
+        @apply pointer-events-none absolute -z-10 rounded-full border-white/[0.03];
+        content: '';
+    }
+
+    .admin-page-hero::before {
+        @apply -top-12 -right-12 size-64 border-[24px];
+    }
+
+    .admin-page-hero::after {
+        @apply -top-24 -right-24 size-88 border;
+    }
+
+    .admin-page-heading {
+        @apply flex flex-col gap-4 md:flex-row md:items-end md:justify-between;
+    }
+
+    .admin-page-eyebrow {
+        @apply mb-2 text-xs font-bold uppercase tracking-widest text-emerald-400;
+    }
+
+    .admin-page-title {
+        @apply text-3xl font-bold tracking-tight text-white;
+    }
+
+    .admin-page-description {
+        @apply mt-1 max-w-2xl text-sm leading-6 text-slate-300;
+    }
+
+    .admin-page-hero .admin-primary-action {
+        @apply bg-emerald-700 ring-1 ring-inset ring-emerald-400/40 hover:bg-emerald-800 focus-visible:outline-emerald-400;
+    }
+
+    .admin-page-hero .admin-secondary-action {
+        @apply border-white/15 bg-white/10 text-white hover:bg-white/20 focus-visible:outline-emerald-400;
+    }
+
+    .admin-metric {
+        @apply min-w-0 p-4 sm:p-5;
+    }
+
+    .admin-metric-label {
+        @apply text-sm font-semibold leading-5 text-slate-500;
+    }
+
+    .admin-metric-value {
+        @apply mt-3 text-3xl leading-none font-semibold tracking-tight tabular-nums;
+    }
+
+    .admin-metric-detail {
+        @apply mt-2 text-xs leading-5 text-slate-500;
+    }
+
+    .admin-summary-label {
+        @apply flex min-h-10 items-center justify-between gap-2;
+    }
+
+    .admin-summary-icon {
+        @apply grid size-8 shrink-0 place-items-center rounded-lg;
+    }
+
+    .admin-filter-field {
+        @apply h-10 w-full min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 focus:border-emerald-700 focus:outline-emerald-700;
+    }
+
+    .admin-table-heading {
+        @apply border-b border-slate-200 bg-slate-50 text-xs font-semibold text-slate-600;
+    }
+
+    .admin-grant-chip {
+        @apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold transition-colors focus-visible:outline-emerald-700;
+    }
+
+    .admin-grant-chip::before {
+        @apply size-1.5 shrink-0 rounded-full border border-current;
+        content: '';
+    }
+
+    .admin-grant-chip[data-grant="direct"] {
+        @apply border-emerald-800 bg-emerald-800 text-white;
+    }
+
+    .admin-grant-chip[data-grant="direct"]::before {
+        @apply bg-current;
+    }
+
+    .admin-grant-chip[data-grant="inherited"] {
+        @apply border-emerald-200 bg-emerald-50 text-emerald-900;
+    }
+
+    .admin-grant-chip[data-grant="inherited"]::before {
+        @apply rounded-sm bg-current;
+    }
+
+    .admin-grant-chip[data-grant="ungranted"] {
+        @apply border-slate-200 bg-white text-slate-600;
+    }
+
+    button.admin-grant-chip[data-grant="direct"]:hover {
+        @apply bg-emerald-900;
+    }
+
+    button.admin-grant-chip[data-grant="inherited"]:hover {
+        @apply bg-emerald-100;
+    }
+
+    button.admin-grant-chip[data-grant="ungranted"]:hover {
+        @apply border-slate-300 bg-slate-50;
+    }
+
     .dashboard-section-link {
         color: #475569;
     }
@@ -37,18 +164,51 @@
     .dashboard-section-layout:has(#performance:target) .dashboard-section-link[href="#performance"],
     .dashboard-section-layout:has(#assign-work:target) .dashboard-section-link[href="#assign-work"],
     .dashboard-section-layout:has(#weekly-throughput:target) .dashboard-section-link[href="#weekly-throughput"],
-    .dashboard-section-layout:has(#field-crew-workers:target) .dashboard-section-link[href="#field-crew-workers"],
-    .dashboard-section-layout:not(:has(:target)) .dashboard-section-link[href="#admin-overview"],
-    .dashboard-section-layout:has(#admin-overview:target) .dashboard-section-link[href="#admin-overview"],
-    .dashboard-section-layout:has(#delivery-performance:target) .dashboard-section-link[href="#delivery-performance"],
-    .dashboard-section-layout:has(#weekly-throughput-and-work-aging:target) .dashboard-section-link[href="#weekly-throughput-and-work-aging"],
-    .dashboard-section-layout:has(#work-aging:target) .dashboard-section-link[href="#work-aging"],
-    .dashboard-section-layout:has(#crew-performance:target) .dashboard-section-link[href="#crew-performance"],
-    .dashboard-section-layout:has(#material-risk:target) .dashboard-section-link[href="#material-risk"],
-    .dashboard-section-layout:has(#work-order-pipeline:target) .dashboard-section-link[href="#work-order-pipeline"],
-    .dashboard-section-layout:has(#team-composition:target) .dashboard-section-link[href="#team-composition"],
-    .dashboard-section-layout:has(#recent-activity:target) .dashboard-section-link[href="#recent-activity"] {
+    .dashboard-section-layout:has(#field-crew-workers:target) .dashboard-section-link[href="#field-crew-workers"] {
         background-color: #064e3b;
         color: #ffffff;
+    }
+
+    .admin-section-nav {
+        scrollbar-width: none;
+    }
+
+    .admin-section-nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    .admin-nav-heading {
+        @apply mb-1.5 px-2 text-xs font-semibold text-slate-500;
+    }
+
+    .admin-section-nav .dashboard-section-link {
+        @apply min-h-9 min-w-0 rounded-lg px-2 py-1 text-sm leading-4 font-medium text-slate-700 transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-700;
+    }
+
+    .admin-section-nav .dashboard-section-link svg {
+        @apply size-7 shrink-0 rounded-md p-1.5 transition-colors;
+        background-color: var(--admin-nav-icon-background, var(--color-slate-100));
+        color: var(--admin-nav-icon-color, currentColor);
+    }
+
+    .admin-section-nav .dashboard-section-link:is(:hover, :focus-visible) {
+        @apply bg-slate-100 text-slate-900;
+        --admin-nav-icon-background: var(--color-slate-200);
+    }
+
+    .admin-section-nav .dashboard-section-link:is([aria-current="page"], [aria-current="location"]),
+    .dashboard-section-layout:not(:has(:target)) .admin-section-nav .dashboard-section-link[href="#admin-overview"],
+    .dashboard-section-layout:has(#admin-overview:target) .admin-section-nav .dashboard-section-link[href="#admin-overview"],
+    .dashboard-section-layout:has(#delivery-performance:target) .admin-section-nav .dashboard-section-link[href="#delivery-performance"],
+    .dashboard-section-layout:has(#weekly-throughput-and-work-aging:target) .admin-section-nav .dashboard-section-link[href="#weekly-throughput-and-work-aging"],
+    .dashboard-section-layout:has(#work-aging:target) .admin-section-nav .dashboard-section-link[href="#work-aging"],
+    .dashboard-section-layout:has(#crew-performance:target) .admin-section-nav .dashboard-section-link[href="#crew-performance"],
+    .dashboard-section-layout:has(#material-risk:target) .admin-section-nav .dashboard-section-link[href="#material-risk"],
+    .dashboard-section-layout:has(#work-order-pipeline:target) .admin-section-nav .dashboard-section-link[href="#work-order-pipeline"],
+    .dashboard-section-layout:has(#team-composition:target) .admin-section-nav .dashboard-section-link[href="#team-composition"],
+    .dashboard-section-layout:has(#recent-activity:target) .admin-section-nav .dashboard-section-link[href="#recent-activity"] {
+        @apply bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-600/20;
+        --admin-nav-icon-background: var(--color-emerald-100);
+        --admin-nav-icon-color: var(--color-emerald-700);
     }
 }

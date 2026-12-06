@@ -1,19 +1,20 @@
-@extends('layouts.admin')
+@extends('layouts.admin-management')
 
 @section('title', 'Registration requests · DASURECO')
 
-@section('content')
-<div class="flex flex-col gap-6">
-    <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+@section('managementHeader')
+    <section class="admin-page-hero admin-page-heading">
         <div>
-            <p class="text-xs font-bold uppercase tracking-[.16em] text-emerald-700">System administration</p>
-            <h1 class="mt-3 text-3xl font-semibold tracking-[-.045em] text-slate-900 sm:text-4xl">Registration requests</h1>
-            <p class="mt-2 text-sm leading-6 text-slate-600">Review access requests. Accounts are created only when approved.</p>
+            <p class="admin-page-eyebrow">System administration</p>
+            <h1 class="admin-page-title">Registration requests</h1>
+            <p class="admin-page-description">Review access requests. Accounts are created only when approved.</p>
         </div>
-        <a class="inline-flex h-10 items-center justify-center rounded-xl border border-slate-300 bg-white px-4 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 shadow-sm" href="{{ route('admin.dashboard') }}">Back to admin overview</a>
+        <a class="admin-secondary-action h-10 self-end" href="{{ route('admin.dashboard') }}">Back to admin overview</a>
     </section>
+@endsection
 
-    <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+@section('managementContent')
+    <section class="admin-surface overflow-hidden">
         @if ($registrationRequests->isEmpty())
             <div class="px-6 py-16 text-center">
                 <h2 class="text-sm font-semibold text-slate-700">No pending requests</h2>
@@ -41,11 +42,11 @@
                                         <option value="operations">Operations / Engineering Staff</option>
                                     </select>
                                 </label>
-                                <button class="inline-flex h-10 items-center justify-center rounded-lg bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" type="submit">Approve</button>
+                                <button class="admin-primary-action inline-flex h-10 items-center justify-center px-4 text-xs transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" type="submit">Approve</button>
                             </form>
                             <form method="POST" action="{{ route('admin.registration-requests.reject', $registrationRequest) }}" onsubmit="return confirm('Reject this registration request?');">
                                 @csrf
-                                <button class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-rose-200 bg-white px-4 text-xs font-bold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 sm:w-auto" type="submit">Reject</button>
+                                <button class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-rose-200 bg-white px-4 text-xs font-bold text-rose-700 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 sm:w-auto" type="submit">Reject</button>
                             </form>
                         </div>
                     </article>
@@ -56,5 +57,4 @@
             @endif
         @endif
     </section>
-</div>
 @endsection
