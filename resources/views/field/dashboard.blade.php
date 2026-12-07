@@ -38,6 +38,93 @@
         @endforeach
     </section>
 
+    @if ($overdueCount > 0)
+        <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 sm:px-6 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="size-5 rounded-full bg-rose-100 text-rose-600 ring-1 ring-rose-200" aria-hidden="true">!</span>
+                    <p class="text-sm font-semibold text-rose-800">
+                        {{ $overdueCount }} overdue task{{ $overdueCount === 1 ? '' : 's' }}
+                    </p>
+                </div>
+                <p class="text-xs text-rose-600">Scheduled before today and still not completed.</p>
+            </div>
+        </div>
+    @endif
+
+    <section class="grid grid-cols-2 gap-3 lg:grid-cols-4" aria-label="My progress">
+        <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <h3 class="text-xs font-semibold text-slate-500">Completion rate</h3>
+            <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $completionRate }}<span class="text-lg font-semibold text-slate-500">%</span></p>
+            <div class="mt-4 h-2 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Completion rate {{ $completionRate }} percent">
+                <div class="h-full rounded-full bg-emerald-600" style="width: {{ min(100, max(0, $completionRate)) }}%"></div>
+            </div>
+            <p class="mt-2 text-[11px] text-slate-500">{{ $counts['completed'] }} of {{ array_sum($counts) }} work orders closed</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <h3 class="text-xs font-semibold text-slate-500">Due today</h3>
+            <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $todayCount }}</p>
+            <p class="mt-2 text-[11px] text-slate-500">Work orders scheduled for {{ now()->format('l, F j') }}</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <h3 class="text-xs font-semibold text-slate-500">Materials used</h3>
+            <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $materialsUsedCount }}</p>
+            <p class="mt-2 text-[11px] text-slate-500">Items recorded across your tasks</p>
+        </article>
+        <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+            <h3 class="text-xs font-semibold text-slate-500">Urgent open</h3>
+            <p class="mt-2 text-3xl font-semibold tracking-tight text-slate-900">{{ $counts['urgent'] }}</p>
+            <p class="mt-2 text-[11px] text-slate-500">Priority tasks not yet completed</p>
+        </article>
+    </section>
+
+    @if ($filter === null && $priorityFilter === null && $focusWorkOrders->isNotEmpty())
+        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div class="border-b border-slate-100 px-4 py-5 sm:px-6">
+                <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div>
+                        <h2 class="text-lg font-semibold tracking-tight text-slate-900">Today's focus</h2>
+                        <p class="mt-1 text-xs text-slate-500">Urgent or scheduled tasks that need your attention.</p>
+                    </div>
+                    <a class="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold text-emerald-700 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" href="{{ route('field.dashboard') }}">View all</a>
+                </div>
+            </div>
+            <div class="divide-y divide-slate-100">
+                @foreach ($focusWorkOrders as $workOrder)
+                    <article class="px-4 py-4 transition hover:bg-slate-50/60 sm:px-6">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="min-w-0 flex-1">
+                                <span class="font-mono text-[11px] font-semibold tracking-wide text-slate-500">{{ $workOrder->work_order_number }}</span>
+                                <x-priority-badge :priority="$workOrder->priority" />
+                                <x-status-badge :status="$workOrder->status" />
+                            </div>
+                            @if ($workOrder->scheduled_at)
+                                <span class="text-[11px] font-medium text-slate-600">{{ $workOrder->scheduled_at->format('M j · g:i A') }}</span>
+                            @endif
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold leading-6 text-slate-900">{{ $workOrder->title }}</h3>
+                        <div class="mt-3">
+                            @if (in_array($workOrder->status, ['assigned', 'pending']) && $workOrder->assigned_personnel_id === auth()->id())
+                                <form method="POST" action="{{ route('field.work-orders.start', $workOrder) }}">
+                                    @csrf
+                                    <button class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" type="submit">
+                                        <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4.5 8 5.5-8 5.5v-11Z" fill="currentColor"/></svg>
+                                        Start work
+                                    </button>
+                                </form>
+                            @elseif ($workOrder->status === 'in_progress')
+                                <button class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50/50 px-3 text-xs font-bold text-emerald-700 transition hover:bg-emerald-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" disabled>
+                                    <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M10 4v12m-6-6h12"/></svg>
+                                    In progress
+                                </button>
+                            @endif
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     <section id="work-orders" class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div class="border-b border-slate-100 px-4 py-5 sm:px-6">
             <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -126,10 +213,10 @@
                                         <p class="mt-1">{{ $workOrder->return_notes }}</p>
                                     </div>
                                 @endif
-                                @if ($workOrder->status === 'assigned' && $workOrder->assigned_personnel_id === auth()->id())
+                                @if (in_array($workOrder->status, ['assigned', 'pending']) && $workOrder->assigned_personnel_id === auth()->id())
                                     <form method="POST" action="{{ route('field.work-orders.start', $workOrder) }}">
                                         @csrf
-                                        <button class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 text-xs font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" type="submit">
+                                        <button class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl bg-emerald-600 px-3 text-xs font-bold text-white transition hover:bg-emerald-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 shadow-sm" type="submit">
                                             <svg class="size-4" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4.5 8 5.5-8 5.5v-11Z" fill="currentColor"/></svg>
                                             Start work
                                         </button>
@@ -189,6 +276,21 @@
                                     <p class="rounded-xl border border-emerald-200 bg-emerald-50 px-3 py-3 text-center text-xs font-medium text-emerald-700">Work order completed</p>
                                 @else
                                     <p class="rounded-xl border border-slate-200 bg-slate-50 px-3 py-3 text-center text-xs font-medium text-slate-600">{{ $statuses[$workOrder->status] ?? 'Not available' }}</p>
+                                @endif
+                                @if ($workOrder->photo_paths && in_array($workOrder->status, ['for_review', 'completed']))
+                                    <div class="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+                                        <p class="text-[10px] font-bold uppercase tracking-[.12em] text-slate-500">Field photos</p>
+                                        <div class="mt-2 flex flex-wrap gap-2">
+                                            @foreach ($workOrder->photo_paths as $index => $photoPath)
+                                                <a class="relative group block rounded-lg overflow-hidden border border-slate-200 bg-white" href="{{ $photoPath }}" target="_blank" rel="noopener">
+                                                    <img class="aspect-square w-16 h-16 object-cover transition group-hover:scale-105" src="{{ $photoPath }}" alt="Field photo {{ $index + 1 }}" loading="lazy">
+                                                    <span class="absolute inset-0 flex items-center justify-center rounded-lg bg-black/40 opacity-0 transition group-hover:opacity-100">
+                                                        <svg class="size-4 text-white" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14m9 14 9-14m0 0L3 4m9 14l9-14"/></svg>
+                                                    </span>
+                                                </a>
+                                            @endforeach
+                                        </div>
+                                    </div>
                                 @endif
                             </div>
                         </div>

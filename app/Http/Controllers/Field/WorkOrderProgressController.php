@@ -24,9 +24,9 @@ class WorkOrderProgressController extends Controller
     {
         $assignedWorkOrder = $this->assignedWorkOrder($request, $workOrder);
 
-        if ($assignedWorkOrder->status !== WorkOrder::STATUS_ASSIGNED) {
+        if (! in_array($assignedWorkOrder->status, [WorkOrder::STATUS_PENDING, WorkOrder::STATUS_ASSIGNED], true)) {
             return back()->withErrors([
-                'work_order' => 'Only assigned work orders can be started.',
+                'work_order' => 'Only pending or assigned work orders can be started.',
             ]);
         }
 
@@ -37,7 +37,7 @@ class WorkOrderProgressController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($currentWorkOrder->status !== WorkOrder::STATUS_ASSIGNED) {
+            if (! in_array($currentWorkOrder->status, [WorkOrder::STATUS_PENDING, WorkOrder::STATUS_ASSIGNED], true)) {
                 return false;
             }
 
@@ -56,7 +56,7 @@ class WorkOrderProgressController extends Controller
 
         if (! $started) {
             return back()->withErrors([
-                'work_order' => 'Only assigned work orders can be started.',
+                'work_order' => 'Only pending or assigned work orders can be started.',
             ]);
         }
 
