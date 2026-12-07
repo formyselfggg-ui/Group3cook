@@ -1,57 +1,55 @@
-@extends('layouts.admin')
+@extends('layouts.admin-management')
 
 @section('title', 'Roles and permissions · DASURECO')
 
-@section('content')
-<div class="flex flex-col gap-6">
-    <section class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+@section('managementHeader')
+    <section class="admin-page-hero admin-page-heading">
         <div>
-            <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-[#708775]">
-                <span class="size-2 rounded-full bg-[#55a56c] shadow-[0_0_0_4px_rgba(85,165,108,.12)]" aria-hidden="true"></span>
-                System administration
-            </p>
-            <h1 class="mt-3 text-3xl font-semibold tracking-[-.045em] text-[#1a2a20] sm:text-4xl">Roles and permissions</h1>
-            <p class="mt-2 max-w-2xl text-sm leading-6 text-[#5f6b62]">Permissions are enforced on the backend for every role. Grant an extra permission to an individual account when a person needs wider access than their role provides.</p>
+            <p class="admin-page-eyebrow">System administration</p>
+            <h1 class="admin-page-title">Roles and permissions</h1>
+            <p class="admin-page-description">Permissions are enforced on the backend for every role. Grant an extra permission to an individual account when a person needs wider access than their role provides.</p>
         </div>
-        <a class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-[#dce5dc] bg-white px-4 text-xs font-semibold text-[#4b6553] transition hover:bg-[#f5faf4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32714b]" href="{{ route('admin.dashboard') }}">
+        <a class="admin-secondary-action h-10 self-end" href="{{ route('admin.dashboard') }}">
             <span aria-hidden="true">←</span> Back to admin overview
         </a>
     </section>
+@endsection
 
+@section('managementContent')
     @foreach ($roles as $role => $label)
-        <section class="overflow-hidden rounded-2xl border border-[#e2e9e1] bg-white shadow-[0_8px_28px_rgba(29,55,37,.035)]">
-            <div class="flex flex-col justify-between gap-2 border-b border-[#edf0ec] px-5 py-4 sm:flex-row sm:items-center sm:px-6">
+        <section class="admin-surface overflow-hidden">
+            <div class="flex flex-col justify-between gap-3 border-b border-slate-200 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                 <div>
-                    <h2 class="text-base font-semibold text-[#24352a]">{{ $label }}</h2>
-                    <p class="mt-1 text-xs text-[#5f6b62]">
+                    <h2 class="text-lg font-semibold tracking-tight text-slate-900">{{ $label }}</h2>
+                    <p class="mt-1 text-sm text-slate-600">
                         {{ count($grantsByRole[$role]) }} of {{ $permissions->count() }} permissions enabled
                         @if ($role !== \App\Models\User::ROLE_ADMIN)
                             · {{ in_array($role, $configuredRoles, true) ? 'custom configuration' : 'built-in defaults' }}
                         @endif
                     </p>
                 </div>
-                @if ($role !== \App\Models\User::ROLE_ADMIN)
-                    <span class="text-[11px] font-semibold text-[#647068]">Administrators always keep every permission</span>
+                @if ($role === \App\Models\User::ROLE_ADMIN)
+                    <span class="text-xs font-semibold text-slate-600">Administrators always keep every permission</span>
                 @endif
             </div>
-            <form class="px-5 py-4 sm:px-6" method="POST" action="{{ route('admin.roles.update', $role) }}">
+            <form class="px-5 py-5 sm:px-6" method="POST" action="{{ route('admin.roles.update', $role) }}">
                 @csrf
-                <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     @foreach ($permissions as $permission)
-                        <label class="flex items-start gap-3 rounded-xl border border-[#edf0ec] bg-[#fafcf9] p-3 text-xs">
-                            <input class="mt-0.5 size-4 shrink-0 rounded border-[#cbd8c9] text-[#176442] focus:ring-2 focus:ring-[#3e8452]/30" type="checkbox" name="permissions[]" value="{{ $permission->id }}" @checked(in_array($permission->name, $grantsByRole[$role], true)) @disabled($role === \App\Models\User::ROLE_ADMIN)>
+                        <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 transition-colors focus-within:border-emerald-700 hover:bg-white has-[:disabled]:cursor-default has-[:disabled]:hover:bg-slate-50">
+                            <input class="mt-0.5 size-4 shrink-0 rounded border-slate-300 accent-emerald-800 focus-visible:outline-emerald-700" type="checkbox" name="permissions[]" value="{{ $permission->id }}" @checked(in_array($permission->name, $grantsByRole[$role], true)) @disabled($role === \App\Models\User::ROLE_ADMIN)>
                             <span>
-                                <span class="block font-semibold text-[#344239]">{{ $permission->label }}</span>
-                                <span class="mt-0.5 block text-[11px] leading-4 text-[#5f6b62]">{{ $permission->description }}</span>
+                                <span class="block text-sm font-semibold leading-5 text-slate-900">{{ $permission->label }}</span>
+                                <span class="mt-1 block text-xs leading-5 text-slate-600">{{ $permission->description }}</span>
                             </span>
                         </label>
                     @endforeach
                 </div>
                 @if ($role !== \App\Models\User::ROLE_ADMIN)
-                    <div class="mt-4 flex flex-wrap items-center gap-3">
-                        <button class="inline-flex h-10 items-center justify-center rounded-lg bg-[#176442] px-4 text-xs font-bold text-white transition hover:bg-[#105437] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32714b]" type="submit">Save {{ strtolower($label) }} permissions</button>
+                    <div class="mt-5 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
+                        <button class="admin-primary-action inline-flex h-10 items-center justify-center px-4 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700" type="submit">Save {{ strtolower($label) }} permissions</button>
                         @if (in_array($role, $configuredRoles, true))
-                            <button class="inline-flex h-10 items-center justify-center rounded-lg border border-[#dce5dc] bg-white px-4 text-xs font-semibold text-[#41634b] transition hover:bg-[#f5faf4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#32714b]" type="submit" formaction="{{ route('admin.roles.reset', $role) }}" formnovalidate>Restore defaults</button>
+                            <button class="admin-secondary-action h-10" type="submit" formaction="{{ route('admin.roles.reset', $role) }}" formnovalidate>Restore defaults</button>
                         @endif
                     </div>
                 @endif
@@ -59,39 +57,47 @@
         </section>
     @endforeach
 
-    <section class="overflow-hidden rounded-2xl border border-[#e2e9e1] bg-white shadow-[0_8px_28px_rgba(29,55,37,.035)]">
-        <div class="border-b border-[#edf0ec] px-5 py-4 sm:px-6">
-            <h2 class="text-base font-semibold text-[#24352a]">Individual account grants</h2>
-            <p class="mt-1 text-xs text-[#5f6b62]">Extra permissions granted to a single account on top of their role. Solid marks come from the role, outlined marks are explicit account grants.</p>
+    <section class="admin-surface overflow-hidden" aria-labelledby="account-grants-heading">
+        <div class="border-b border-slate-200 px-5 py-4 sm:px-6">
+            <h2 id="account-grants-heading" class="text-lg font-semibold tracking-tight text-slate-900">Individual account grants</h2>
+            <p class="mt-1 text-sm leading-6 text-slate-600">Manage extra permissions for a single account. Removing a direct grant leaves any permission inherited from the account’s role in place.</p>
+            <ul class="mt-3 flex flex-wrap gap-2" aria-label="Permission states">
+                <li><span id="admin-grant-direct" class="admin-grant-chip" data-grant="direct">Direct grant</span></li>
+                <li><span id="admin-grant-inherited" class="admin-grant-chip" data-grant="inherited">Inherited from role</span></li>
+                <li><span id="admin-grant-ungranted" class="admin-grant-chip" data-grant="ungranted">Not granted</span></li>
+            </ul>
         </div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto focus-visible:-outline-offset-2 focus-visible:outline-emerald-700" tabindex="0" role="region" aria-labelledby="account-grants-heading">
             <table class="w-full min-w-[44rem] text-left">
                 <thead>
-                    <tr class="border-b border-[#edf0ec] text-[10px] font-bold uppercase tracking-wide text-[#5f6b62]">
-                        <th class="px-5 py-3 font-bold sm:px-6">Account</th>
-                        <th class="px-5 py-3 font-bold">Role</th>
-                        <th class="px-5 py-3 font-bold">Grants</th>
+                    <tr class="admin-table-heading">
+                        <th scope="col" class="px-5 py-3 font-semibold sm:px-6">Account</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Role</th>
+                        <th scope="col" class="px-5 py-3 font-semibold">Grants</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-[#edf0ec]">
+                <tbody class="divide-y divide-slate-100">
                     @foreach ($users as $user)
-                        <tr class="align-top transition hover:bg-[#fcfdfb]">
+                        <tr class="align-top transition-colors hover:bg-slate-50">
                             <td class="px-5 py-4 sm:px-6">
-                                <p class="text-sm font-semibold text-[#26382c]">{{ $user->name }}</p>
-                                <p class="text-xs text-[#5f6b62]">{{ $user->email }}</p>
+                                <p class="text-sm font-semibold text-slate-900">{{ $user->name }}</p>
+                                <p class="mt-1 text-xs text-slate-600">{{ $user->email }}</p>
                             </td>
-                            <td class="px-5 py-4 text-sm text-[#435448]">{{ $roles[$user->role] ?? $user->role }}</td>
+                            <td class="px-5 py-4 text-sm text-slate-700">{{ $roles[$user->role] ?? $user->role }}</td>
                             <td class="px-5 py-4">
                                 <div class="flex flex-wrap gap-2">
                                     @foreach ($permissions as $permission)
                                         @php
                                             $explicit = $user->permissions->contains('id', $permission->id);
                                             $fromRole = in_array($permission->name, $grantsByRole[$user->role] ?? [], true);
+                                            $grantState = $explicit ? 'direct' : ($fromRole ? 'inherited' : 'ungranted');
                                         @endphp
                                         <form method="POST" action="{{ route('admin.roles.user-permission', [$user, $permission]) }}">
                                             @csrf
-                                            <button class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 {{ $explicit ? 'border-[#176442] bg-[#176442] text-white' : ($fromRole ? 'border-[#c6e0ca] bg-[#eaf5eb] text-[#2c5f41]' : 'border-[#e3eae1] bg-white text-[#647068] hover:border-[#cddfce]') }}" type="submit">
-                                                <span class="size-1.5 rounded-full {{ $explicit ? 'bg-current' : 'bg-[#c6d1c7]' }}" aria-hidden="true"></span>
+                                            <button class="admin-grant-chip" data-grant="{{ $grantState }}" type="submit"
+                                                aria-label="{{ $permission->label }} direct grant for {{ $user->name }}"
+                                                aria-pressed="{{ $explicit ? 'true' : 'false' }}"
+                                                aria-describedby="admin-grant-{{ $grantState }}">
                                                 {{ $permission->label }}
                                             </button>
                                         </form>
@@ -104,5 +110,4 @@
             </table>
         </div>
     </section>
-</div>
 @endsection
