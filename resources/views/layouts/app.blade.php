@@ -34,7 +34,7 @@
                 </div>
             </div>
         </header>
-        <main class="mx-auto w-full max-w-7xl flex-1 px-4 py-7 sm:px-6 sm:py-9 lg:px-8">
+        <main class="mx-auto w-full flex-1 @yield('mainWrapper', 'max-w-7xl') @yield('mainPadding', 'px-4 py-7 sm:px-6 sm:py-9 lg:px-8')">
             @include('partials.flash')
             @yield('content')
         </main>
