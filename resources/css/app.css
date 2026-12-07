@@ -211,4 +211,24 @@
         --admin-nav-icon-background: var(--color-emerald-100);
         --admin-nav-icon-color: var(--color-emerald-700);
     }
+
+    .supervisor-nav-link {
+        @apply min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600;
+    }
+
+    .supervisor-nav-link:hover,
+    .supervisor-nav-link:focus-visible {
+        @apply bg-emerald-900 text-white;
+    }
+
+    .dashboard-section-layout:has(#performance:target) .supervisor-nav-link[href="#performance"],
+    .dashboard-section-layout:has(#assign-work:target) .supervisor-nav-link[href="#assign-work"],
+    .dashboard-section-layout:has(#weekly-throughput:target) .supervisor-nav-link[href="#weekly-throughput"],
+    .dashboard-section-layout:has(#field-crew-workers:target) .supervisor-nav-link[href="#field-crew-workers"] {
+        @apply bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-600/20;
+    }
+
+    .dashboard-section-layout:not(:has(:target)) .supervisor-nav-link[href="#performance"] {
+        @apply bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-600/20;
+    }
 }
