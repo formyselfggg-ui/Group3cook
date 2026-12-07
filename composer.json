@@ -36,10 +36,14 @@
         "setup": [
             "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
-            "@php artisan migrate --force",
+            "@setup-ensure-app-key",
+            "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
+            "@php artisan migrate --ansi",
             "npm install --ignore-scripts",
             "npm run build"
+        ],
+        "setup-ensure-app-key": [
+            "@php -r \"$settings = parse_ini_file('.env', false, INI_SCANNER_RAW); if (! is_array($settings) || ! array_key_exists('APP_KEY', $settings)) { fwrite(STDERR, 'APP_KEY is missing from .env'.PHP_EOL); exit(1); } if (trim($settings['APP_KEY']) === '') { passthru(escapeshellarg(PHP_BINARY).' artisan key:generate --ansi', $status); exit($status); }\""
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",

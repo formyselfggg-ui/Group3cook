@@ -4,13 +4,9 @@ A Laravel application for coordinating field operations, work orders, assets, ma
 
 ## Getting started
 
-1. Install PHP dependencies with `composer install`.
-2. Create the local environment file with `Copy-Item .env.example .env`.
-3. Generate the application key with `php artisan key:generate`.
-4. Create the SQLite database file if it does not exist with `php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"`.
-5. Run database migrations with `php artisan migrate`.
-6. Create the first administrator with `php artisan app:create-admin "Administrator Name" admin@example.com`. The command securely prompts for a password and confirmation.
-7. Start the application with `php artisan serve` and open `http://localhost:8000`.
+1. Run `composer run setup` for local development. It installs dependencies, creates `.env` and the SQLite database if needed, generates an application key only when one is missing, runs migrations, and builds the frontend assets. This is a local setup command; `composer install` remains limited to installing PHP dependencies.
+2. Create the first administrator with `php artisan app:create-admin "Administrator Name" admin@example.com`. The command securely prompts for a password and confirmation.
+3. Start the application with `php artisan serve` and open `http://localhost:8000`.
 
 ## Supabase PostgreSQL
 
