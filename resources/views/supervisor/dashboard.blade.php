@@ -57,7 +57,7 @@
             <p class="text-xs font-medium text-slate-500">{{ now()->format('l, F j, Y') }}</p>
         </section>
 
-        <section class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6" aria-label="Work order summary">
+        <section class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-10 xl:grid-cols-6" aria-label="Work order summary">
             @php
                 $summaryCards = [
                     ['label' => 'Pending', 'count' => $counts['pending'], 'status' => 'pending', 'tone' => 'text-slate-700 bg-slate-100'],
@@ -88,7 +88,7 @@
                 </div>
                 <p class="text-xs font-semibold text-slate-500">{{ number_format($metrics->total()) }} work orders tracked</p>
             </div>
-            <div class="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-6">
+            <div class="mt-8 grid grid-cols-2 gap-8 lg:grid-cols-3 xl:grid-cols-6">
                 <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
                     <h3 class="text-xs font-semibold text-slate-500">Completion rate</h3>
                     <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ number_format($metrics->completionRate(), 1) }}<span class="text-lg font-semibold text-slate-500">%</span></p>
@@ -138,7 +138,7 @@
             </div>
         </section>
 
-        <div class="grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div class="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
             <section id="weekly-throughput" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="throughput-heading">
                 <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                     <div>
@@ -202,7 +202,7 @@
         </div>
 
         @if ($unassignedWorkOrders->isNotEmpty())
-            <section class="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <section class="mt-8 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div class="border-b border-slate-100 px-5 py-4 sm:px-6">
                     <h2 class="text-sm font-semibold text-slate-900">Engineering work requirements · ready to assign</h2>
                     <p class="mt-1 text-xs text-slate-500">Assign a field crew and schedule for each requirement registered by Engineering.</p>
@@ -445,7 +445,7 @@
                 </section>
             </div>
 
-            <aside id="field-crew-workers" class="scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sticky top-24">
+            <aside id="field-crew-workers" class="mt-8 scroll-mt-24 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm sticky top-24">
                 <div class="border-b border-slate-100 px-5 py-5">
                     <h2 class="text-base font-semibold text-slate-900">Field crew workload</h2>
                     <p class="mt-1 text-xs leading-5 text-slate-500">Active assignments by field personnel.</p>
