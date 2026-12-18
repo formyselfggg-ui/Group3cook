@@ -1,0 +1,108 @@
+@extends('layouts.admin')
+
+@section('title', 'Prescriptive analytics · Admin · DASURECO')
+
+@section('content')
+
+<div class="dashboard-section-layout grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
+    <nav class="dashboard-section-nav admin-section-nav admin-surface flex flex-col gap-3 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:scroll-py-3" aria-label="Admin navigation">
+        <div role="group" aria-labelledby="admin-nav-dashboard">
+            <h2 id="admin-nav-dashboard" class="admin-nav-heading">Dashboard sections</h2>
+            <div class="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
+                <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.dashboard') }}">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+                    <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+                    <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+                    <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
+                    </svg>
+                    Dashboard
+                </a>
+                <a class="dashboard-section-link inline-flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('admin.prescriptive-analytics') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-3 7h3m-3 4h3m-9-4h6m-7-4h9"/>
+                    </svg>
+                    Prescriptive analytics
+                </a>
+            </div>
+        </div>
+        <x-admin-access-navigation class="border-t border-slate-200 pt-3" :pending-requests="$pendingRegistrationRequests ?? 0" />
+    </nav>
+
+    <div class="grid min-w-0 gap-6">
+        <section class="scroll-mt-24">
+            <div class="admin-page-hero admin-page-heading">
+                <div class="max-w-2xl">
+                    <p class="admin-page-eyebrow">Prescriptive analytics</p>
+                    <h1 class="admin-page-title">System-wide actions</h1>
+                    <p class="mt-2 text-xs text-slate-500">Prioritized actions based on diagnostic and predictive insights across all crews.</p>
+                </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <h3 class="text-xs font-semibold text-slate-500">Total recommendations</h3>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $recommendationCount }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Actions to take</p>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <h3 class="text-xs font-semibold text-slate-500">High priority</h3>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-rose-600">{{ $highPriorityCount }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Do these first</p>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 sm:col-span-2">
+                    <h3 class="text-xs font-semibold text-slate-500">Sources</h3>
+                    <p class="mt-3 text-[11px] text-slate-500">Diagnostic root causes + Predictive risk forecasts</p>
+                </article>
+            </div>
+
+            @if (count($recommendations) > 0)
+                <div class="mt-8 space-y-4">
+                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Recommended actions</h2>
+                    @foreach ($recommendations as $rec)
+                        @php
+                            $priorityColor = match ($rec['priority']) {
+                                'high' => 'bg-rose-50 text-rose-700 border-rose-200',
+                                'medium' => 'bg-amber-50 text-amber-700 border-amber-200',
+                                default => 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                            };
+                        @endphp
+                        <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                            <div class="flex justify-between items-start mb-3">
+                                <div>
+                                    <h3 class="text-sm font-semibold text-slate-900">{{ $rec['title'] }}</h3>
+                                    <span class="inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-bold {{ $priorityColor }}">{{ ucfirst($rec['priority']) }} priority</span>
+                                </div>
+                                <span class="text-xs font-semibold text-slate-900">{{ $rec['count'] }}</span>
+                            </div>
+                            <p class="mt-1 mb-3 text-sm text-slate-600">{{ $rec['description'] }}</p>
+                            <div class="bg-slate-50 rounded-xl p-3">
+                                <p class="text-[11px] font-semibold text-slate-500 uppercase tracking-[.1em] mb-1">Recommended action</p>
+                                <p class="text-sm text-slate-700">{{ $rec['action'] }}</p>
+                            </div>
+                            @if (count($rec['entities']) > 0)
+                                <div class="mt-3">
+                                    <p class="text-[10px] font-semibold text-slate-500 uppercase tracking-[.1em] mb-1">Related</p>
+                                    <div class="flex flex-wrap gap-2">
+                                        @foreach ($rec['entities'] as $entity)
+                                            <span class="inline-flex items-center rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs text-slate-700">{{ $entity }}</span>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+                        </article>
+                    @endforeach
+                </div>
+            @else
+                <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm text-center">
+                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-[.12em]">No recommendations</p>
+                    <p class="mt-1 text-xs text-slate-600">All work orders are tracking well — no corrective actions needed at this time.</p>
+                </div>
+            @endif
+        </section>
+    </div>
+</div>
+
+@endsection

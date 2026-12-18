@@ -1,9 +1,16 @@
 <?php
 
 use App\Http\Controllers\Admin\AdminDashboardController;
+use App\Http\Controllers\Admin\DeliveryPerformanceController as AdminDeliveryPerformanceController;
+use App\Http\Controllers\Admin\DiagnosticAnalyticsController as AdminDiagnosticAnalyticsController;
+use App\Http\Controllers\Admin\FieldCrewController as AdminFieldCrewController;
+use App\Http\Controllers\Admin\OverviewController as AdminOverviewController;
+use App\Http\Controllers\Admin\PrescriptiveAnalyticsController as AdminPrescriptiveAnalyticsController;
+use App\Http\Controllers\Admin\PredictiveAnalyticsController as AdminPredictiveAnalyticsController;
 use App\Http\Controllers\Admin\RegistrationRequestController as AdminRegistrationRequestController;
 use App\Http\Controllers\Admin\RolePermissionController as AdminRolePermissionController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
+use App\Http\Controllers\Admin\WorkCompositionController as AdminWorkCompositionController;
 use App\Http\Controllers\Auth\FieldLoginController;
 use App\Http\Controllers\Auth\RegistrationRequestController;
 use App\Http\Controllers\Field\WorkOrderDashboardController;
@@ -14,6 +21,10 @@ use App\Http\Controllers\Operations\EngineeringDashboardController;
 use App\Http\Controllers\Operations\MaterialController as OperationsMaterialController;
 use App\Http\Controllers\Operations\WorkOrderController as OperationsWorkOrderController;
 use App\Http\Controllers\ProfileSettingsController;
+use App\Http\Controllers\Supervisor\DiagnosticAnalyticsController as SupervisorDiagnosticAnalyticsController;
+use App\Http\Controllers\Supervisor\FieldCrewController as SupervisorFieldCrewController;
+use App\Http\Controllers\Supervisor\PrescriptiveAnalyticsController as SupervisorPrescriptiveAnalyticsController;
+use App\Http\Controllers\Supervisor\PredictiveAnalyticsController as SupervisorPredictiveAnalyticsController;
 use App\Http\Controllers\Supervisor\SupervisorDashboardController;
 use App\Http\Controllers\Supervisor\WorkOrderController as SupervisorWorkOrderController;
 use App\Models\Permission;
@@ -61,6 +72,13 @@ Route::middleware('auth')->group(function (): void {
 
 Route::middleware(['auth', 'admin'])->group(function (): void {
     Route::get('/admin/dashboard', AdminDashboardController::class)->name('admin.dashboard');
+    Route::get('/admin/overview', AdminOverviewController::class)->name('admin.overview');
+    Route::get('/admin/delivery-performance', AdminDeliveryPerformanceController::class)->name('admin.delivery-performance');
+    Route::get('/admin/field-crew', AdminFieldCrewController::class)->name('admin.field-crew');
+    Route::get('/admin/work-composition', AdminWorkCompositionController::class)->name('admin.work-composition');
+    Route::get('/admin/predictive-analytics', AdminPredictiveAnalyticsController::class)->name('admin.predictive-analytics');
+    Route::get('/admin/diagnostic-analytics', AdminDiagnosticAnalyticsController::class)->name('admin.diagnostic-analytics');
+    Route::get('/admin/prescriptive-analytics', AdminPrescriptiveAnalyticsController::class)->name('admin.prescriptive-analytics');
 
     Route::get('/admin/registration-requests', [AdminRegistrationRequestController::class, 'index'])
         ->name('admin.registration-requests');
@@ -144,6 +162,10 @@ Route::middleware(['auth', 'operations'])->prefix('operations')->name('operation
 
 Route::middleware(['auth', 'supervisor'])->prefix('supervisor')->name('supervisor.')->group(function (): void {
     Route::get('/dashboard', SupervisorDashboardController::class)->name('dashboard');
+    Route::get('/field-crew', SupervisorFieldCrewController::class)->name('field-crew');
+    Route::get('/predictive-analytics', SupervisorPredictiveAnalyticsController::class)->name('predictive-analytics');
+    Route::get('/diagnostic-analytics', SupervisorDiagnosticAnalyticsController::class)->name('diagnostic-analytics');
+    Route::get('/prescriptive-analytics', SupervisorPrescriptiveAnalyticsController::class)->name('prescriptive-analytics');
     Route::post('/work-orders', [SupervisorWorkOrderController::class, 'store'])
         ->middleware('permission:'.Permission::CREATE_WORK_ORDERS)
         ->name('work-orders.store');

@@ -12,52 +12,108 @@
     $canUpdatePriority = auth()->user()->hasPermissionTo(\App\Models\Permission::UPDATE_PRIORITY);
 @endphp
 
-<div class="dashboard-section-layout space-y-6 min-h-full overflow-y-auto">
-    <nav class="flex flex-col gap-1.5 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm sticky top-4 z-10 lg:fixed lg:top-[4.5rem] lg:left-4 lg:w-[192px] lg:z-20 lg:max-h-[calc(100vh-4.5rem)] lg:overflow-y-auto" aria-label="Supervisor dashboard sections">
-        <a class="supervisor-nav-link flex w-full min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" href="#performance">
-            <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 16.5h14M4.5 13l3.2-3.5 2.5 2 5.3-6"/>
-                <path d="M12.5 5.5h3v3"/>
-            </svg>
-            Performance
-        </a>
-        <a class="supervisor-nav-link flex w-full min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" href="#assign-work">
-            <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 3.5v13M3.5 10h13"/>
-                <circle cx="10" cy="10" r="7"/>
-            </svg>
-            Assign work
-        </a>
-        <a class="supervisor-nav-link flex w-full min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" href="#weekly-throughput">
-            <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M3 16.5h14M5 14V9m5 5V5m5 9v-7"/>
-            </svg>
-            Weekly throughput
-        </a>
-        <a class="supervisor-nav-link flex w-full min-h-9 items-center gap-1.5 rounded-xl px-2.5 py-1.5 text-[10px] font-semibold text-slate-600 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" href="#field-crew-workers">
-            <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M13.5 16.5v-1.2a2.3 2.3 0 0 0-2.3-2.3H5.8a2.3 2.3 0 0 0-2.3 2.3v1.2"/>
-                <circle cx="8.5" cy="6.2" r="2.7"/>
-                <path d="M14 3.8a2.7 2.7 0 0 1 0 5.2m2.5 7.5v-1.2a2.3 2.3 0 0 0-1.8-2.2"/>
-            </svg>
-            Field crew workers
-        </a>
-    </nav>
+<div class="dashboard-section-layout grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
+<nav class="dashboard-section-nav admin-section-nav admin-surface flex flex-col gap-3 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:scroll-py-3" aria-label="Supervisor dashboard sections">
+    <div role="group" aria-labelledby="supervisor-nav-dashboard">
+        <h2 id="supervisor-nav-dashboard" class="admin-nav-heading">Dashboard sections</h2>
+        <nav class="flex flex-col gap-1">
+            <a class="dashboard-section-link flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('supervisor.dashboard') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+                    <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+                    <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+                    <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
+                </svg>
+                Overview
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="#performance">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 16.5h14M4.5 13l3.2-3.5 2.5 2 5.3-6"/>
+                    <path d="M12.5 5.5h3v3"/>
+                </svg>
+                Delivery performance
+            </a>
+                <a class="dashboard-section-link flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('supervisor.field-crew') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13.5 16.5v-1.2a2.3 2.3 0 0 0-2.3-2.3H5.8a2.3 2.3 0 0 0-2.3 2.3v1.2"/>
+                        <circle cx="8.5" cy="6.2" r="2.7"/>
+                        <path d="M14 3.8a2.7 2.7 0 0 1 0 5.2m2.5 7.5v-1.2a2.3 2.3 0 0 0-1.8-2.2"/>
+                    </svg>
+                    Field crew
+                </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="#weekly-throughput">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3.5" y="4" width="13" height="12" rx="1.5"/>
+                    <path d="M6.5 7.5h7m-7 3h7m-7 3h4"/>
+                </svg>
+                Work composition
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.predictive-analytics') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="M10 3l2 9m-9 2h6z"/>
+                </svg>
+                Predictive analytics
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.diagnostic-analytics') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1"/>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4-4v2"/>
+                    <circle cx="12" cy="17" r="1"/>
+                </svg>
+                Diagnostic analytics
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.prescriptive-analytics') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-3 7h3m-3 4h3m-9-4h6m-7-4h9"/>
+                </svg>
+                Prescriptive analytics
+            </a>
+        </nav>
+    </div>
+    <div role="group" aria-labelledby="supervisor-nav-access" class="mt-6 border-t border-slate-200 pt-3">
+        <h2 id="supervisor-nav-access" class="admin-nav-heading">Access management</h2>
+        <nav class="flex flex-col gap-1">
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.users.index') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/>
+                </svg>
+                User accounts
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.roles.index') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="5" r="1"/>
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4-4v2"/>
+                    <circle cx="12" cy="17" r="1"/>
+                </svg>
+                Roles & permissions
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.registration-requests') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="M10 3l2 9m-9 2h6z"/>
+                </svg>
+                Review requests
+            </a>
+        </nav>
+    </div>
+</nav>
 
-    <div class="min-w-0 lg:pl-[208px]">
-        <section class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
-            <div>
-                <p class="flex items-center gap-2 text-xs font-bold uppercase tracking-[.16em] text-emerald-700">
-                    <span class="size-2 rounded-full bg-emerald-500 shadow-[0_0_0_4px_rgba(16,185,129,.15)]" aria-hidden="true"></span>
-                    Supervisor workspace
-                </p>
-                <h1 class="mt-3 text-3xl font-semibold tracking-[-.045em] text-slate-900 sm:text-4xl">Good day, {{ auth()->user()->name }}</h1>
-                <p class="mt-2 max-w-3xl text-sm leading-6 text-slate-600">Assign field work, monitor progress, review submissions, and close completed jobs.</p>
+    <div class="grid min-w-0 gap-6">
+        <section id="supervisor-overview" class="scroll-mt-24">
+            <div class="admin-page-hero admin-page-heading">
+                <div class="max-w-2xl">
+                    <p class="admin-page-eyebrow">Supervisor workspace</p>
+                    <h1 class="admin-page-title">Good day, {{ auth()->user()->name }}</h1>
+                    <p class="admin-page-description">Assign field work, monitor progress, review submissions, and close completed jobs.</p>
+                </div>
+                <div class="self-end md:shrink-0">
+                    <p class="text-right text-sm text-slate-300">{{ now()->format('l, F j, Y') }}</p>
+                </div>
             </div>
-            <p class="text-xs font-medium text-slate-500">{{ now()->format('l, F j, Y') }}</p>
         </section>
 
-        <section class="grid grid-cols-2 gap-8 sm:grid-cols-3 sm:gap-10 xl:grid-cols-6" aria-label="Work order summary">
+        <section class="grid grid-cols-2 gap-6 md:grid-cols-3 xl:grid-cols-6" aria-label="Work order summary">
             @php
                 $summaryCards = [
                     ['label' => 'Pending', 'count' => $counts['pending'], 'status' => 'pending', 'tone' => 'text-slate-700 bg-slate-100'],
@@ -69,13 +125,14 @@
                 ];
             @endphp
             @foreach ($summaryCards as $card)
-                <a class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-emerald-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 sm:p-5"
+                <a class="admin-surface admin-metric border-t-4 {{ $card['label'] === 'Urgent' ? 'border-t-rose-300' : ($card['label'] === 'Completed' ? 'border-t-emerald-300' : ($card['label'] === 'For review' ? 'border-t-purple-300' : ($card['label'] === 'In progress' ? 'border-t-sky-300' : 'border-t-slate-200'))) }} transition hover:-translate-y-0.5 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600"
                    href="{{ route('supervisor.dashboard', $card['status'] ? ['status' => $card['status']] : (isset($card['priority']) ? ['priority' => $card['priority']] : [])) }}">
-                    <span class="flex items-center justify-between gap-2">
-                        <span class="text-xs font-semibold leading-5 text-slate-600">{{ $card['label'] }}</span>
-                        <span class="grid size-8 place-items-center rounded-lg {{ $card['tone'] }} text-sm font-bold">{{ $card['label'] === 'Urgent' ? '!' : '•' }}</span>
-                    </span>
-                    <span class="mt-4 block text-2xl font-semibold tracking-tight text-slate-900">{{ $card['count'] }}</span>
+                    <h2 class="admin-metric-label admin-summary-label">
+                        {{ $card['label'] }}
+                        <span class="admin-summary-icon {{ $card['tone'] }}" aria-hidden="true">{{ $card['label'] === 'Urgent' ? '!' : '•' }}</span>
+                    </h2>
+                    <p class="admin-metric-value {{ $card['label'] === 'Urgent' && $card['count'] > 0 ? 'text-rose-600' : 'text-slate-900' }}">{{ number_format($card['count']) }}</p>
+                    <p class="admin-metric-detail">{{ $card['label'] === 'Urgent' ? 'Needs immediate attention' : 'Work order status' }}</p>
                 </a>
             @endforeach
         </section>
@@ -88,52 +145,87 @@
                 </div>
                 <p class="text-xs font-semibold text-slate-500">{{ number_format($metrics->total()) }} work orders tracked</p>
             </div>
-            <div class="mt-8 grid grid-cols-2 gap-8 lg:grid-cols-3 xl:grid-cols-6">
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Completion rate</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ number_format($metrics->completionRate(), 1) }}<span class="text-lg font-semibold text-slate-500">%</span></p>
+            <div class="mt-4 grid grid-cols-2 gap-6 lg:grid-cols-3 xl:grid-cols-6">
+                <article class="admin-surface admin-metric">
+                    <h3 class="admin-metric-label">Completion rate</h3>
+                    <p class="admin-metric-value text-slate-900">{{ number_format($metrics->completionRate(), 1) }}<span class="text-lg font-semibold text-slate-600">%</span></p>
                     <div class="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="Completion rate {{ $metrics->completionRate() }} percent">
                         <div class="h-full rounded-full bg-emerald-600" style="width: {{ $metrics->completionRate() }}%"></div>
                     </div>
-                    <p class="mt-2 text-[11px] text-slate-500">{{ number_format($metrics->completed()) }} of {{ number_format($metrics->total()) }} closed</p>
+                    <p class="admin-metric-detail">{{ number_format($metrics->completed()) }} of {{ number_format($metrics->total()) }} closed</p>
                 </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Average cycle time</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+                <article class="admin-surface admin-metric">
+                    <h3 class="admin-metric-label">Average cycle time</h3>
+                    <p class="admin-metric-value text-slate-900">
                         {{ $metrics->averageCycleDays() === null ? '—' : number_format($metrics->averageCycleDays(), 1) }}
                         @if ($metrics->averageCycleDays() !== null)<span class="text-lg font-semibold text-slate-500">d</span>@endif
                     </p>
-                    <p class="mt-2 text-[11px] text-slate-500">Raised to completed</p>
+                    <p class="admin-metric-detail">Raised to completed</p>
                 </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">On-time delivery</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+                <article class="admin-surface admin-metric">
+                    <h3 class="admin-metric-label">On-time delivery</h3>
+                    <p class="admin-metric-value text-slate-900">
                         {{ $metrics->onTimeRate() === null ? '—' : number_format($metrics->onTimeRate(), 1) }}
                         @if ($metrics->onTimeRate() !== null)<span class="text-lg font-semibold text-slate-500">%</span>@endif
                     </p>
-                    <p class="mt-2 text-[11px] text-slate-500">Completed by the schedule</p>
+                    <p class="admin-metric-detail">Completed by the schedule</p>
                 </article>
-                <article class="rounded-2xl border p-4 shadow-sm sm:p-5 {{ $metrics->overdue() > 0 ? 'border-rose-200 bg-rose-50/40' : 'border-slate-200 bg-white' }}">
-                    <h3 class="text-xs font-semibold text-slate-500">Overdue</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight {{ $metrics->overdue() > 0 ? 'text-rose-600' : 'text-slate-900' }}">{{ number_format($metrics->overdue()) }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Past the scheduled date</p>
+                <article class="admin-surface admin-metric {{ $metrics->overdue() > 0 ? 'border-rose-200 bg-rose-50/40' : '' }}">
+                    <h3 class="admin-metric-label">Overdue</h3>
+                    <p class="admin-metric-value {{ $metrics->overdue() > 0 ? 'text-rose-600' : 'text-slate-900' }}">{{ number_format($metrics->overdue()) }}</p>
+                    <p class="admin-metric-detail">Past the scheduled date</p>
                 </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Awaiting review</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ number_format($metrics->awaitingReview()) }}</p>
-                    <p class="mt-2 text-[11px] leading-4 text-slate-500">
+                <article class="admin-surface admin-metric">
+                    <h3 class="admin-metric-label">Awaiting review</h3>
+                    <p class="admin-metric-value text-slate-900">{{ number_format($metrics->awaitingReview()) }}</p>
+                    <p class="admin-metric-detail">
                         Submitted and not yet decided
                         @if ($metrics->approvedPendingClosure() > 0)
                             <span class="mt-0.5 block font-semibold text-amber-700">{{ number_format($metrics->approvedPendingClosure()) }} approved, ready to close</span>
                         @endif
                     </p>
                 </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Crew utilisation</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">
+                <article class="admin-surface admin-metric">
+                    <h3 class="admin-metric-label">Crew utilisation</h3>
+                    <p class="admin-metric-value text-slate-900">
                         {{ $fieldPersonnel->isEmpty() ? '—' : number_format($fieldPersonnel->sum('active_work_orders_count') / max(1, $fieldPersonnel->count()), 1) }}
                     </p>
-                    <p class="mt-2 text-[11px] text-slate-500">Open assignments per field account</p>
+                    <p class="admin-metric-detail">Open assignments per field account</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="predictive-heading">
+            <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+                <div>
+                    <h2 id="predictive-heading" class="text-sm font-semibold text-slate-900">Predictive analytics</h2>
+                    <p class="mt-1 text-xs text-slate-500">Forecasts based on historical work order data.</p>
+                </div>
+                <a class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-600 hover:text-emerald-700" href="{{ route('supervisor.predictive-analytics') }}">
+                    Open full page
+                    <svg class="size-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 10h5l2 2M10 3l2 9m-9 2h6z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="mt-4 grid grid-cols-2 gap-6 lg:grid-cols-4">
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <h3 class="text-xs font-semibold text-slate-500">At risk of overdue</h3>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $predictiveHighRiskCount + $predictiveMediumRiskCount }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">{{ $predictiveHighRiskCount }} high · {{ $predictiveMediumRiskCount }} medium risk</p>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+                    <h3 class="text-xs font-semibold text-slate-500">Crew overloaded</h3>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $predictiveCrewOverloadedCount }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Above projected weekly capacity</p>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 sm:col-span-2">
+                    <h3 class="text-xs font-semibold text-slate-500">Next week forecast</h3>
+                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $predictiveNextWeekCompletions ?? '—' }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Based on 6-week completion trend</p>
                 </article>
             </div>
         </section>
@@ -236,10 +328,10 @@
                                     </form>
                                 @endif
                                 @if ($canDeleteWorkOrders && $workOrder->canBeDeleted())
-                                    <form method="POST" action="{{ route('supervisor.work-orders.destroy', $workOrder) }}" onsubmit="return confirm('Delete work order {{ $workOrder->work_order_number }}? This cannot be undone.');">
+                                    <form class="delete-work-order-form" method="POST" action="{{ route('supervisor.work-orders.destroy', $workOrder) }}" data-confirm-title="Delete work order?" data-confirm-message="Delete {{ $workOrder->work_order_number }}? This cannot be undone." data-confirm-label="Delete work order">
                                         @csrf
                                         @method('DELETE')
-                                        <button class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-rose-200 bg-white px-4 text-xs font-bold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 lg:w-auto" type="submit">Delete</button>
+                                        <button class="inline-flex h-10 w-full items-center justify-center rounded-lg border border-rose-200 bg-white px-4 text-xs font-bold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500 lg:w-auto" type="button" data-open-delete-confirm>Delete</button>
                                     </form>
                                 @endif
                             </div>
@@ -423,10 +515,10 @@
                                                     </form>
                                                 @endif
                                                 @if ($canDeleteWorkOrders && $workOrder->canBeDeleted())
-                                                    <form method="POST" action="{{ route('supervisor.work-orders.destroy', $workOrder) }}" onsubmit="return confirm('Delete work order {{ $workOrder->work_order_number }}? This cannot be undone.');">
+                                                    <form class="delete-work-order-form" method="POST" action="{{ route('supervisor.work-orders.destroy', $workOrder) }}" data-confirm-title="Delete work order?" data-confirm-message="Delete {{ $workOrder->work_order_number }}? This cannot be undone." data-confirm-label="Delete work order">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500" type="submit">
+                                                        <button class="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-xs font-semibold text-rose-600 transition hover:bg-rose-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500" type="button" data-open-delete-confirm>
                                                             <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M8.5 6V4.5h3V6m-5 0 .8 9.5a1 1 0 0 0 1 .9h3.4a1 1 0 0 0 1-.9L12 6"/></svg>
                                                             Delete
                                                         </button>

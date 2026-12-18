@@ -42,5 +42,29 @@
             @yield('footer', 'DASURECO operations · Field operations workspace')
         </footer>
     </div>
+
+    <dialog id="delete-confirm-dialog" class="m-auto w-[calc(100%-2rem)] max-w-md rounded-2xl border border-slate-200 bg-white p-0 text-slate-800 shadow-2xl backdrop:bg-slate-950/55">
+        <div class="border-b border-slate-100 px-6 py-5">
+            <div class="flex items-start gap-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-inset ring-rose-100" aria-hidden="true">
+                    <svg class="size-5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M10 3.5 17 16.5H3L10 3.5Z"/>
+                        <path d="M10 8v3m0 2.3h.01"/>
+                    </svg>
+                </span>
+                <div class="min-w-0 flex-1">
+                    <h2 id="delete-confirm-title" class="text-lg font-semibold tracking-tight text-slate-900">Delete work order?</h2>
+                    <p id="delete-confirm-message" class="mt-1.5 text-sm leading-6 text-slate-600">This action cannot be undone.</p>
+                </div>
+                <button id="delete-confirm-close" class="grid size-8 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" type="button" aria-label="Close confirmation">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M5 5l10 10M15 5 5 15"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="flex flex-col-reverse gap-3 px-6 py-4 sm:flex-row sm:justify-end">
+            <button id="delete-confirm-cancel" class="inline-flex h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600" type="button">Cancel</button>
+            <button id="delete-confirm-submit" class="inline-flex h-10 items-center justify-center rounded-lg bg-rose-600 px-4 text-sm font-bold text-white shadow-sm transition hover:bg-rose-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rose-500" type="button">Delete work order</button>
+        </div>
+    </dialog>
 </body>
 </html>

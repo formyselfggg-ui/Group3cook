@@ -120,6 +120,16 @@ class WorkOrder extends Model
         return in_array($this->status, self::DELETABLE_STATUSES, true) && ! $this->hasFieldActivity();
     }
 
+    /**
+     * Whether this open work order is past its scheduled date.
+     */
+    public function isOverdue(): bool
+    {
+        return $this->status !== self::STATUS_COMPLETED
+            && $this->scheduled_at !== null
+            && $this->scheduled_at->isPast();
+    }
+
     /** @use HasFactory<WorkOrderFactory> */
     use HasFactory;
 }

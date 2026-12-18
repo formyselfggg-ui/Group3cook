@@ -198,6 +198,12 @@
 
     .admin-section-nav .dashboard-section-link:is([aria-current="page"], [aria-current="location"]),
     .dashboard-section-layout:not(:has(:target)) .admin-section-nav .dashboard-section-link[href="#admin-overview"],
+    .dashboard-section-layout:not(:has(:target)) .admin-section-nav .dashboard-section-link[href="#performance"],
+    .dashboard-section-layout:has(#supervisor-overview:target) .admin-section-nav .dashboard-section-link[href="#performance"],
+    .dashboard-section-layout:has(#performance:target) .admin-section-nav .dashboard-section-link[href="#performance"],
+    .dashboard-section-layout:has(#assign-work:target) .admin-section-nav .dashboard-section-link[href="#assign-work"],
+    .dashboard-section-layout:has(#weekly-throughput:target) .admin-section-nav .dashboard-section-link[href="#weekly-throughput"],
+    .dashboard-section-layout:has(#field-crew-workers:target) .admin-section-nav .dashboard-section-link[href="#field-crew-workers"],
     .dashboard-section-layout:has(#admin-overview:target) .admin-section-nav .dashboard-section-link[href="#admin-overview"],
     .dashboard-section-layout:has(#delivery-performance:target) .admin-section-nav .dashboard-section-link[href="#delivery-performance"],
     .dashboard-section-layout:has(#weekly-throughput-and-work-aging:target) .admin-section-nav .dashboard-section-link[href="#weekly-throughput-and-work-aging"],

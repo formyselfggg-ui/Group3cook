@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Asset;
 use App\Models\User;
 use App\Models\WorkOrder;
+use App\Services\PredictiveMetrics;
 use App\Services\WorkOrderMetrics;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -52,6 +53,10 @@ class SupervisorDashboardController extends Controller
 
         $metrics = WorkOrderMetrics::for(WorkOrder::query());
 
+        $predictive = PredictiveMetrics::for(WorkOrder::query());
+        $atRiskList = $predictive->overdueRisk();
+        $crewForecast = $predictive->crewCapacityForecast($fieldPersonnel);
+
         return view('supervisor.dashboard', [
             'workOrders' => $workOrders,
             'filter' => $filters['status'] ?? null,
@@ -79,6 +84,13 @@ class SupervisorDashboardController extends Controller
                 ->latest()
                 ->limit(10)
                 ->get(),
+            'predictive' => $predictive,
+            'predictiveAtRiskList' => $atRiskList,
+            'predictiveHighRiskCount' => collect($atRiskList)->where('risk', 'high')->count(),
+            'predictiveMediumRiskCount' => collect($atRiskList)->where('risk', 'medium')->count(),
+            'predictiveNextWeekCompletions' => $predictive->forecastNextWeekCompletions(),
+            'predictiveCrewForecast' => $crewForecast,
+            'predictiveCrewOverloadedCount' => collect($crewForecast)->where('status', 'overloaded')->count(),
         ]);
     }
 }

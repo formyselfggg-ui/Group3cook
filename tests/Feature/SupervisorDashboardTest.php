@@ -15,6 +15,16 @@ class SupervisorDashboardTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_supervisor_can_open_the_field_crew_page(): void
+    {
+        $supervisor = User::factory()->create(['role' => User::ROLE_SUPERVISOR]);
+
+        $this->actingAs($supervisor)
+            ->get(route('supervisor.field-crew'))
+            ->assertOk()
+            ->assertSee('Field crew');
+    }
+
     public function test_active_supervisor_can_sign_in_and_view_the_supervisor_workspace(): void
     {
         $supervisor = User::factory()->create([
@@ -426,5 +436,8 @@ class SupervisorDashboardTest extends TestCase
 
         $response->assertSee(route('supervisor.work-orders.destroy', $assigned), false);
         $response->assertDontSee(route('supervisor.work-orders.destroy', $inProgress), false);
+        $response->assertSee('delete-confirm-dialog', false);
+        $response->assertSee('data-open-delete-confirm', false);
+        $response->assertDontSee('onsubmit="return confirm(', false);
     }
 }
