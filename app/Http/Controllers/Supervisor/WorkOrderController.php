@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Supervisor;
 
 use App\Http\Controllers\Controller;
 use App\Models\ActivityLog;
+use App\Models\Asset;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Services\WorkOrderNotifier;
@@ -14,11 +15,59 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 class WorkOrderController extends Controller
 {
     public function __construct(private readonly WorkOrderNotifier $notifier) {}
+
+    public function index(Request $request): View
+    {
+        $filters = $request->validate([
+            'status' => ['nullable', Rule::in(array_keys(WorkOrder::STATUSES))],
+            'priority' => ['nullable', Rule::in(array_keys(WorkOrder::PRIORITIES))],
+        ]);
+
+        $workOrders = WorkOrder::query()
+            ->with(['assignedPersonnel', 'asset', 'materialUsages.material'])
+            ->when(
+                $filters['status'] ?? null,
+                fn ($query, string $status) => $query->where('status', $status),
+            )
+            ->when(
+                $filters['priority'] ?? null,
+                fn ($query, string $priority) => $query->where('priority', $priority),
+            )
+            ->orderByRaw('CASE WHEN priority = ? THEN 0 ELSE 1 END', [WorkOrder::PRIORITY_URGENT])
+            ->orderByRaw('CASE WHEN scheduled_at IS NULL THEN 1 ELSE 0 END')
+            ->orderBy('scheduled_at')
+            ->latest('created_at')
+            ->paginate(10)
+            ->withQueryString();
+
+        $fieldPersonnel = User::query()
+            ->where('role', User::ROLE_FIELD_PERSONNEL)
+            ->where('is_active', true)
+            ->withCount([
+                'assignedWorkOrders as active_work_orders_count' => fn ($query) => $query
+                    ->where('status', '!=', WorkOrder::STATUS_COMPLETED),
+                'assignedWorkOrders as completed_work_orders_count' => fn ($query) => $query
+                    ->where('status', WorkOrder::STATUS_COMPLETED),
+            ])
+            ->orderBy('name')
+            ->get();
+
+        return view('supervisor.work-orders', [
+            'workOrders' => $workOrders,
+            'filter' => $filters['status'] ?? null,
+            'priorityFilter' => $filters['priority'] ?? null,
+            'statuses' => WorkOrder::STATUSES,
+            'priorities' => WorkOrder::PRIORITIES,
+            'fieldPersonnel' => $fieldPersonnel,
+            'assets' => Asset::query()->orderBy('asset_number')->get(),
+        ]);
+    }
 
     public function assign(Request $request, WorkOrder $workOrder): RedirectResponse
     {
@@ -120,7 +169,7 @@ class WorkOrderController extends Controller
 
         $this->notifier->assigned($createdWorkOrder);
 
-        return redirect()->route('supervisor.dashboard')->with('status', 'Work order created and assigned.');
+        return redirect()->route('supervisor.work-orders.index')->with('status', 'Work order created and assigned.');
     }
 
     public function priority(Request $request, WorkOrder $workOrder): RedirectResponse
@@ -157,7 +206,7 @@ class WorkOrderController extends Controller
 
         $this->notifier->priorityChanged($updatedWorkOrder, (string) $updatedWorkOrder->getOriginal('priority'));
 
-        return redirect()->route('supervisor.dashboard')->with('status', 'Work order priority updated.');
+        return redirect()->route('supervisor.work-orders.index')->with('status', 'Work order priority updated.');
     }
 
     public function review(Request $request, WorkOrder $workOrder): RedirectResponse
@@ -219,7 +268,7 @@ class WorkOrderController extends Controller
             ? 'Work approved. Close the work order when ready.'
             : 'Work returned to field personnel with correction instructions.';
 
-        return redirect()->route('supervisor.dashboard')->with('status', $message);
+        return redirect()->route('supervisor.work-orders.index')->with('status', $message);
     }
 
     public function close(Request $request, WorkOrder $workOrder): RedirectResponse
@@ -258,7 +307,7 @@ class WorkOrderController extends Controller
 
         $this->notifier->completed($closedWorkOrder);
 
-        return redirect()->route('supervisor.dashboard')->with('status', 'Work order closed.');
+        return redirect()->route('supervisor.work-orders.index')->with('status', 'Work order closed.');
     }
 
     public function destroy(Request $request, WorkOrder $workOrder): RedirectResponse
@@ -301,7 +350,7 @@ class WorkOrderController extends Controller
             ]);
         });
 
-        return redirect()->route('supervisor.dashboard')
+        return redirect()->route('supervisor.work-orders.index')
             ->with('status', 'Work order deleted.');
     }
 

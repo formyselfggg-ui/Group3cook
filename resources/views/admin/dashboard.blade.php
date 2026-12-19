@@ -44,9 +44,9 @@
                 <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="10" cy="10" r="7"/>
                     <path d="M10 3l2 9m-9 2h6z"/>
-                </svg>
-                Predictive analytics
-            </a>
+                    </svg>
+                    Outlook
+                </a>
             <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.diagnostic-analytics') }}">
                 <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="5" r="1"/>

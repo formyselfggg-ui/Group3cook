@@ -45,7 +45,7 @@
                         <circle cx="10" cy="10" r="7"/>
                         <path d="M10 3l2 9m-9 2h6z"/>
                     </svg>
-                    Predictive analytics
+                    Outlook
                 </a>
                 <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.diagnostic-analytics') }}">
                     <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

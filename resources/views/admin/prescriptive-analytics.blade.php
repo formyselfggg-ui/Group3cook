@@ -8,25 +8,87 @@
     <nav class="dashboard-section-nav admin-section-nav admin-surface flex flex-col gap-3 p-3 lg:sticky lg:top-20 lg:max-h-[calc(100dvh-6rem)] lg:overflow-y-auto lg:overscroll-contain lg:scroll-py-3" aria-label="Admin navigation">
         <div role="group" aria-labelledby="admin-nav-dashboard">
             <h2 id="admin-nav-dashboard" class="admin-nav-heading">Dashboard sections</h2>
-            <div class="grid grid-cols-2 gap-1 sm:grid-cols-3 lg:grid-cols-1">
-                <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.dashboard') }}">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
-                    <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
-                    <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
-                    <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
+            <nav class="flex flex-col gap-1">
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.overview') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="5.5" height="5.5" rx="1"/>
+                        <rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/>
+                        <rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/>
+                        <rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/>
                     </svg>
-                    Dashboard
+                    Overview
                 </a>
-                <a class="dashboard-section-link inline-flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('admin.prescriptive-analytics') }}">
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.delivery-performance') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 16.5h14M4.5 13l3.2-3.5 2.5 2 5.3-6"/>
+                        <path d="M12.5 5.5h3v3"/>
+                    </svg>
+                    Delivery performance
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.field-crew') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M13.5 16.5v-1.2a2.3 2.3 0 0 0-2.3-2.3H5.8a2.3 2.3 0 0 0-2.3 2.3v1.2"/>
+                        <circle cx="8.5" cy="6.2" r="2.7"/>
+                        <path d="M14 3.8a2.7 2.7 0 0 1 0 5.2m2.5 7.5v-1.2a2.3 2.3 0 0 0-1.8-2.2"/>
+                    </svg>
+                    Field crew
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.work-composition') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3.5" y="4" width="13" height="12" rx="1.5"/>
+                        <path d="M6.5 7.5h7m-7 3h7m-7 3h4"/>
+                    </svg>
+                    Work composition
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.predictive-analytics') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7"/>
+                        <path d="M10 3l2 9m-9 2h6z"/>
+                    </svg>
+                    Outlook
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.diagnostic-analytics') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="1"/>
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="17" r="1"/>
+                    </svg>
+                    Diagnostic analytics
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('admin.prescriptive-analytics') }}">
                     <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-3 7h3m-3 4h3m-9-4h6m-7-4h9"/>
                     </svg>
                     Prescriptive analytics
                 </a>
-            </div>
+            </nav>
         </div>
-        <x-admin-access-navigation class="border-t border-slate-200 pt-3" :pending-requests="$pendingRegistrationRequests ?? 0" />
+        <div role="group" aria-labelledby="admin-nav-access" class="mt-6 border-t border-slate-200 pt-3">
+            <h2 id="admin-nav-access" class="admin-nav-heading">Access management</h2>
+            <nav class="flex flex-col gap-1">
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.users.index') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4"/>
+                    </svg>
+                    User accounts
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.roles.index') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="5" r="1"/>
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="17" r="1"/>
+                    </svg>
+                    Roles & permissions
+                </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.registration-requests') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7"/>
+                        <path d="M10 3l2 9m-9 2h6z"/>
+                    </svg>
+                    Review requests
+                </a>
+            </nav>
+        </div>
     </nav>
 
     <div class="grid min-w-0 gap-6">

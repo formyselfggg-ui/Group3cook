@@ -162,6 +162,7 @@ Route::middleware(['auth', 'operations'])->prefix('operations')->name('operation
 
 Route::middleware(['auth', 'supervisor'])->prefix('supervisor')->name('supervisor.')->group(function (): void {
     Route::get('/dashboard', SupervisorDashboardController::class)->name('dashboard');
+    Route::get('/work-orders', [SupervisorWorkOrderController::class, 'index'])->name('work-orders.index');
     Route::get('/field-crew', SupervisorFieldCrewController::class)->name('field-crew');
     Route::get('/predictive-analytics', SupervisorPredictiveAnalyticsController::class)->name('predictive-analytics');
     Route::get('/diagnostic-analytics', SupervisorDiagnosticAnalyticsController::class)->name('diagnostic-analytics');

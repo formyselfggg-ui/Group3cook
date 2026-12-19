@@ -238,3 +238,60 @@
         @apply bg-emerald-50 font-semibold text-emerald-900 ring-1 ring-emerald-600/20;
     }
 }
+
+@media (min-width: 64rem) {
+    body:has(.dashboard-section-layout) > .min-h-screen {
+        background-image: linear-gradient(
+            to right,
+            #ffffff 0,
+            #ffffff calc(14rem - 1px),
+            var(--color-slate-200) calc(14rem - 1px),
+            var(--color-slate-200) 14rem,
+            transparent 14rem
+        );
+    }
+
+    main:has(.dashboard-section-layout) {
+        max-width: none;
+        padding: 0;
+    }
+
+    main:has(.dashboard-section-layout) > :is([role="status"], [role="alert"]) {
+        margin: 1rem 2.5rem 0 16.5rem;
+    }
+
+    .dashboard-section-layout {
+        min-height: calc(100dvh - 4.0625rem);
+        grid-template-columns: 14rem minmax(0, 1fr);
+        gap: 0;
+        align-items: start;
+    }
+
+    .dashboard-section-layout > .dashboard-section-nav {
+        position: sticky;
+        top: 4.0625rem;
+        height: calc(100dvh - 4.0625rem);
+        max-height: none;
+        overflow-y: auto;
+        border-radius: 0;
+        border-width: 0 1px 0 0;
+        border-right-color: var(--color-slate-200);
+        background-color: #ffffff;
+        padding: 1.25rem 0.75rem;
+        box-shadow: none;
+    }
+
+    .dashboard-section-layout > :not(.dashboard-section-nav) {
+        width: 100%;
+        max-width: 72rem;
+        margin-inline: auto;
+        padding: 2rem 2.5rem 2.5rem;
+    }
+
+    body:has(.dashboard-section-layout) > .min-h-screen > footer {
+        max-width: none;
+        width: 100%;
+        padding-left: 16.5rem;
+        padding-right: 2.5rem;
+    }
+}

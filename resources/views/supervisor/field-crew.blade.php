@@ -18,6 +18,13 @@
                     </svg>
                     Overview
                 </a>
+                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.work-orders.index') }}">
+                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 4.5h6M6 3.5h8a1.5 1.5 0 0 1 1.5 1.5v10.5A1.5 1.5 0 0 1 14 17H6a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 6 3.5Z"/>
+                        <path d="M7.5 9h5m-5 3.5h3.5"/>
+                    </svg>
+                    Work orders
+                </a>
                 <a class="dashboard-section-link flex items-center gap-2 bg-emerald-50 text-emerald-700" href="{{ route('supervisor.field-crew') }}">
                     <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M13.5 16.5v-1.2a2.3 2.3 0 0 0-2.3-2.3H5.8a2.3 2.3 0 0 0-2.3 2.3v1.2"/>
@@ -26,19 +33,12 @@
                     </svg>
                     Field crew
                 </a>
-                <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="#weekly-throughput">
-                    <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="3.5" y="4" width="13" height="12" rx="1.5"/>
-                        <path d="M6.5 7.5h7m-7 3h7m-7 3h4"/>
-                    </svg>
-                    Work composition
-                </a>
                 <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.predictive-analytics') }}">
                     <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <circle cx="10" cy="10" r="7"/>
                         <path d="M10 3l2 9m-9 2h6z"/>
                     </svg>
-                    Predictive analytics
+                    Outlook
                 </a>
                 <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('supervisor.diagnostic-analytics') }}">
                     <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -56,6 +56,7 @@
                 </a>
             </nav>
         </div>
+        @if (auth()->user()->role === \App\Models\User::ROLE_ADMIN)
         <div role="group" aria-labelledby="supervisor-nav-access" class="mt-6 border-t border-slate-200 pt-3">
             <h2 id="supervisor-nav-access" class="admin-nav-heading">Access management</h2>
             <nav class="flex flex-col gap-1">
@@ -82,6 +83,7 @@
                 </a>
             </nav>
         </div>
+        @endif
     </nav>
 
     <div class="grid min-w-0 gap-6">

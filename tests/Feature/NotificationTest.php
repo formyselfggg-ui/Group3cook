@@ -50,7 +50,7 @@ class NotificationTest extends TestCase
             ->post(route('supervisor.work-orders.priority', $workOrder), [
                 'priority' => WorkOrder::PRIORITY_URGENT,
             ])
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $notification = $fieldUser->notifications()->latest()->first();
 
@@ -91,7 +91,7 @@ class NotificationTest extends TestCase
                 'decision' => 'return',
                 'return_notes' => 'Add the torque readings to the report.',
             ])
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $notification = $fieldUser->notifications()->latest()->first();
 
@@ -109,7 +109,7 @@ class NotificationTest extends TestCase
 
         $this->actingAs($supervisor)
             ->post(route('supervisor.work-orders.review', $workOrder), ['decision' => 'approve'])
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $this->assertContains(
             SystemNotification::TYPE_WORK_ORDER_APPROVED,
@@ -118,7 +118,7 @@ class NotificationTest extends TestCase
 
         $this->actingAs($supervisor)
             ->post(route('supervisor.work-orders.close', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $this->assertContains(
             SystemNotification::TYPE_WORK_ORDER_COMPLETED,

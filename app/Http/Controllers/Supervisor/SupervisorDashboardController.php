@@ -3,41 +3,17 @@
 namespace App\Http\Controllers\Supervisor;
 
 use App\Http\Controllers\Controller;
-use App\Models\Asset;
 use App\Models\User;
 use App\Models\WorkOrder;
 use App\Services\PredictiveMetrics;
 use App\Services\WorkOrderMetrics;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class SupervisorDashboardController extends Controller
 {
-    public function __invoke(Request $request): View
+    public function __invoke(): View
     {
-        $filters = $request->validate([
-            'status' => ['nullable', Rule::in(array_keys(WorkOrder::STATUSES))],
-            'priority' => ['nullable', Rule::in(array_keys(WorkOrder::PRIORITIES))],
-        ]);
-
         $workOrderQuery = WorkOrder::query();
-        $workOrders = (clone $workOrderQuery)
-            ->with(['assignedPersonnel', 'asset', 'materialUsages.material'])
-            ->when(
-                $filters['status'] ?? null,
-                fn ($query, string $status) => $query->where('status', $status),
-            )
-            ->when(
-                $filters['priority'] ?? null,
-                fn ($query, string $priority) => $query->where('priority', $priority),
-            )
-            ->orderByRaw('CASE WHEN priority = ? THEN 0 ELSE 1 END', [WorkOrder::PRIORITY_URGENT])
-            ->orderByRaw('CASE WHEN scheduled_at IS NULL THEN 1 ELSE 0 END')
-            ->orderBy('scheduled_at')
-            ->latest('created_at')
-            ->paginate(10)
-            ->withQueryString();
 
         $fieldPersonnel = User::query()
             ->where('role', User::ROLE_FIELD_PERSONNEL)
@@ -58,11 +34,6 @@ class SupervisorDashboardController extends Controller
         $crewForecast = $predictive->crewCapacityForecast($fieldPersonnel);
 
         return view('supervisor.dashboard', [
-            'workOrders' => $workOrders,
-            'filter' => $filters['status'] ?? null,
-            'priorityFilter' => $filters['priority'] ?? null,
-            'statuses' => WorkOrder::STATUSES,
-            'priorities' => WorkOrder::PRIORITIES,
             'counts' => [
                 'pending' => (clone $workOrderQuery)->where('status', WorkOrder::STATUS_PENDING)->count(),
                 'assigned' => (clone $workOrderQuery)->where('status', WorkOrder::STATUS_ASSIGNED)->count(),
@@ -76,7 +47,6 @@ class SupervisorDashboardController extends Controller
             ],
             'fieldPersonnel' => $fieldPersonnel,
             'metrics' => $metrics,
-            'assets' => Asset::query()->orderBy('asset_number')->get(),
             'unassignedWorkOrders' => WorkOrder::query()
                 ->with('asset:id,asset_number,name')
                 ->where('status', WorkOrder::STATUS_PENDING)

@@ -22,7 +22,41 @@ class SupervisorDashboardTest extends TestCase
         $this->actingAs($supervisor)
             ->get(route('supervisor.field-crew'))
             ->assertOk()
-            ->assertSee('Field crew');
+            ->assertSee('Field crew')
+            ->assertDontSee('Access management')
+            ->assertDontSee('User accounts')
+            ->assertDontSee('Roles &amp; permissions')
+            ->assertDontSee('Review requests');
+    }
+
+    public function test_supervisor_can_open_the_work_orders_page(): void
+    {
+        $supervisor = User::factory()->create(['role' => User::ROLE_SUPERVISOR]);
+        $fieldUser = User::factory()->create([
+            'name' => 'Morgan Field',
+            'role' => User::ROLE_FIELD_PERSONNEL,
+        ]);
+        WorkOrder::factory()->for($fieldUser, 'assignedPersonnel')->create([
+            'work_order_number' => 'WO-200001',
+            'title' => 'Inspect feeder line',
+            'priority' => WorkOrder::PRIORITY_URGENT,
+            'status' => WorkOrder::STATUS_IN_PROGRESS,
+        ]);
+
+        $this->actingAs($supervisor)
+            ->get(route('supervisor.work-orders.index'))
+            ->assertOk()
+            ->assertSee('Create and assign work order')
+            ->assertSee('All work orders')
+            ->assertSee('Field crew workload')
+            ->assertSee('Inspect feeder line')
+            ->assertSee('Morgan Field');
+
+        $fieldOnly = User::factory()->create(['role' => User::ROLE_FIELD_PERSONNEL]);
+
+        $this->actingAs($fieldOnly)
+            ->get(route('supervisor.work-orders.index'))
+            ->assertForbidden();
     }
 
     public function test_active_supervisor_can_sign_in_and_view_the_supervisor_workspace(): void
@@ -53,10 +87,10 @@ class SupervisorDashboardTest extends TestCase
 
         $response->assertSee('Taylor Supervisor')
             ->assertSee('Supervisor workspace')
-            ->assertSee('Create and assign work order')
-            ->assertSee('Field crew workload')
-            ->assertSee('Inspect feeder line')
-            ->assertSee('Morgan Field');
+            ->assertSee(route('supervisor.work-orders.index'), false)
+            ->assertDontSee('id="assign-work"', false)
+            ->assertDontSee('id="work-orders"', false)
+            ->assertDontSee('id="field-crew-workers"', false);
         $this->assertSame(1, $response->viewData('counts')['in_progress']);
         $this->assertSame(1, $response->viewData('counts')['urgent']);
     }
@@ -93,7 +127,7 @@ class SupervisorDashboardTest extends TestCase
                 'asset_id' => $asset->id,
                 'scheduled_at' => now()->addDay()->format('Y-m-d\TH:i'),
             ])
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work order created and assigned.');
 
         $workOrder = WorkOrder::query()->where('title', 'Replace damaged connector')->firstOrFail();
@@ -152,7 +186,7 @@ class SupervisorDashboardTest extends TestCase
                 'decision' => 'return',
                 'return_notes' => 'Add a clear photo of the replacement part.',
             ])
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work returned to field personnel with correction instructions.');
 
         $this->assertSame(WorkOrder::STATUS_IN_PROGRESS, $workOrder->fresh()->status);
@@ -232,7 +266,7 @@ class SupervisorDashboardTest extends TestCase
             ->post(route('supervisor.work-orders.review', $workOrder), [
                 'decision' => 'approve',
             ])
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work approved. Close the work order when ready.');
 
         $this->assertSame(WorkOrder::STATUS_FOR_REVIEW, $workOrder->fresh()->status);
@@ -240,7 +274,7 @@ class SupervisorDashboardTest extends TestCase
         $this->assertNotNull($workOrder->fresh()->supervisor_approved_at);
 
         $this->post(route('supervisor.work-orders.close', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work order closed.');
 
         $this->assertSame(WorkOrder::STATUS_COMPLETED, $workOrder->fresh()->status);
@@ -283,7 +317,7 @@ class SupervisorDashboardTest extends TestCase
 
         $this->actingAs($supervisor)
             ->delete(route('supervisor.work-orders.destroy', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work order deleted.');
 
         $this->assertDatabaseMissing('work_orders', ['id' => $workOrder->id]);
@@ -306,7 +340,7 @@ class SupervisorDashboardTest extends TestCase
 
         $this->actingAs($supervisor)
             ->delete(route('supervisor.work-orders.destroy', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'))
+            ->assertRedirect(route('supervisor.work-orders.index'))
             ->assertSessionHas('status', 'Work order deleted.');
 
         $this->assertDatabaseMissing('work_orders', ['id' => $workOrder->id]);
@@ -368,7 +402,7 @@ class SupervisorDashboardTest extends TestCase
 
         $this->actingAs($supervisor)
             ->delete(route('supervisor.work-orders.destroy', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $this->assertDatabaseMissing('activity_logs', [
             'action' => 'work_order_created',
@@ -432,7 +466,7 @@ class SupervisorDashboardTest extends TestCase
         $assigned = WorkOrder::factory()->create(['status' => WorkOrder::STATUS_ASSIGNED]);
         $inProgress = WorkOrder::factory()->create(['status' => WorkOrder::STATUS_IN_PROGRESS]);
 
-        $response = $this->actingAs($supervisor)->get(route('supervisor.dashboard'));
+        $response = $this->actingAs($supervisor)->get(route('supervisor.work-orders.index'));
 
         $response->assertSee(route('supervisor.work-orders.destroy', $assigned), false);
         $response->assertDontSee(route('supervisor.work-orders.destroy', $inProgress), false);

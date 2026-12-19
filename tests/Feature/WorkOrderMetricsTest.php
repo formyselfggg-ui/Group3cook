@@ -180,7 +180,7 @@ class WorkOrderMetricsTest extends TestCase
 
         $this->actingAs($supervisor)
             ->post(route('supervisor.work-orders.review', $workOrder), ['decision' => 'approve'])
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $workOrder->refresh();
 
@@ -191,7 +191,7 @@ class WorkOrderMetricsTest extends TestCase
 
         $this->actingAs($supervisor)
             ->post(route('supervisor.work-orders.close', $workOrder))
-            ->assertRedirect(route('supervisor.dashboard'));
+            ->assertRedirect(route('supervisor.work-orders.index'));
 
         $workOrder->refresh();
 

@@ -26,7 +26,11 @@ class AdminDashboardTest extends TestCase
         $this->get(route('admin.dashboard'))
             ->assertSee('Admin overview')
             ->assertSee('Users by role')
-            ->assertSee('Recent system activity');
+            ->assertSee('Recent system activity')
+            ->assertSee('Access management')
+            ->assertSee('User accounts')
+            ->assertSee('Roles & permissions', false)
+            ->assertSee('Review requests');
     }
 
     public function test_admin_can_sign_out_and_return_to_the_sign_in_page(): void
