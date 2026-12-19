@@ -39,14 +39,6 @@
                 </svg>
                 Work composition
             </a>
-            <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.predictive-analytics') }}"
-                @if (request()->routeIs('admin.predictive-analytics')) aria-current="page" @endif>
-                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7"/>
-                    <path d="M10 3l2 9m-9 2h6z"/>
-                </svg>
-                Outlook
-            </a>
             <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.diagnostic-analytics') }}"
                 @if (request()->routeIs('admin.diagnostic-analytics')) aria-current="page" @endif>
                 <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -54,6 +46,13 @@
                     <path d="m13 13 3.5 3.5"/>
                 </svg>
                 Diagnostic analytics
+            </a>
+            <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.predictive-analytics') }}"
+                @if (request()->routeIs('admin.predictive-analytics')) aria-current="page" @endif>
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 16V10M8 16V5M13 16V8M18 16V3"/>
+                </svg>
+                Predictive analytics
             </a>
             <a class="dashboard-section-link inline-flex items-center gap-2" href="{{ route('admin.prescriptive-analytics') }}"
                 @if (request()->routeIs('admin.prescriptive-analytics')) aria-current="page" @endif>

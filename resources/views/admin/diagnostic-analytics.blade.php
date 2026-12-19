@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Diagnostic analytics · Admin · DASURECO')
+@section('title', 'Diagnostic analytics Ãƒâ€šÃ‚Â· Admin Ãƒâ€šÃ‚Â· DASURECO')
 
 @section('content')
 
@@ -92,172 +92,104 @@
     </nav>
 
     <div class="grid min-w-0 gap-6">
-        <section class="scroll-mt-24">
-            <div class="admin-page-hero admin-page-heading">
-                <div class="max-w-2xl">
-                    <p class="admin-page-eyebrow">Diagnostic analytics</p>
-                    <h1 class="admin-page-title">Overdue root causes</h1>
-                    <p class="mt-2 text-xs text-slate-500">System-wide view of why work orders miss scheduled dates.</p>
-                </div>
+    <section>
+        <div class="admin-page-hero admin-page-heading">
+            <div class="max-w-2xl">
+                <p class="admin-page-eyebrow">Diagnostic analytics</p>
+                <h1 class="admin-page-title">Machine Failure Diagnostics</h1>
+                <p class="mt-2 text-xs text-slate-500">
+                    Analysis of historical AI4I 2020 machine failure records and operating conditions.
+                </p>
             </div>
+        </div>
 
-            <div class="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Open work orders</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $summary['totalOpen'] }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Not yet completed</p>
-                </article>
+        <div class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold text-slate-500">Total machine records</p>
+                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ number_format($machineTotal) }}</p>
+                <p class="mt-2 text-xs text-slate-500">Records in the AI4I dataset</p>
+            </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Overdue</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-rose-600">{{ $summary['overdueCount'] }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Past scheduled date</p>
-                </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold text-slate-500">Recorded failures</p>
+                <p class="mt-3 text-3xl font-semibold text-rose-600">{{ number_format($machineFailures) }}</p>
+                <p class="mt-2 text-xs text-slate-500">Records marked as machine failure</p>
+            </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Overdue rate</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $summary['overdueRate'] }}%</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Share of open work orders late</p>
-                </article>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold text-slate-500">No recorded failure</p>
+                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ number_format($machineTotal - $machineFailures) }}</p>
+                <p class="mt-2 text-xs text-slate-500">Records without a failure flag</p>
+            </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 sm:col-span-2">
-                    <h3 class="text-xs font-semibold text-slate-500">Avg days overdue</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $averageDaysOverdue ?? '—' }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Average days past scheduled date</p>
-                </article>
-            </div>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <p class="text-xs font-semibold text-slate-500">Machine failure rate</p>
+                <p class="mt-3 text-3xl font-semibold text-slate-900">{{ number_format($machineFailureRate, 2) }}%</p>
+                <p class="mt-2 text-xs text-slate-500">Share of all machine records</p>
+            </article>
+        </div>
 
-            <div class="mt-8 grid gap-6 lg:grid-cols-2">
-                <div>
-                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Overdue by category</h2>
-                    <div class="space-y-3">
-                        @foreach ($byCategory as $item)
-                            @php
-                                $barWidth = $item['total'] > 0 ? ($item['overdue'] / $item['total']) * 100 : 0;
-                                $color = $item['rate'] >= 50 ? 'bg-rose-500' : ($item['rate'] >= 25 ? 'bg-amber-500' : 'bg-emerald-500');
-                            @endphp
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="font-semibold text-slate-900">{{ $item['key'] }}</span>
-                                    <span class="text-slate-500">{{ $item['rate'] }}%</span>
-                                </div>
-                                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                                    <div class="h-full {{ $color }}" style="width: {{ $barWidth }}%"></div>
-                                </div>
-                                <div class="text-[10px] text-slate-500 mt-1">{{ $item['overdue'] }} of {{ $item['total'] }} overdue</div>
-                            </div>
-                        @endforeach
-                    </div>
+        <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2">
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h2 class="text-sm font-bold text-slate-900">Recorded Failure Causes</h2>
+                <p class="mt-1 text-xs text-slate-500">Occurrences of the five recorded failure modes.</p>
+                <div class="relative mt-5 h-80">
+                    <canvas id="diagnosticCauseChart"></canvas>
                 </div>
+            </article>
 
-                <div>
-                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Overdue by priority</h2>
-                    <div class="space-y-3">
-                        @foreach ($byPriority as $item)
-                            @php
-                                $barWidth = $item['total'] > 0 ? ($item['overdue'] / $item['total']) * 100 : 0;
-                                $color = $item['rate'] >= 50 ? 'bg-rose-500' : ($item['rate'] >= 25 ? 'bg-amber-500' : 'bg-emerald-500');
-                            @endphp
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="font-semibold text-slate-900">{{ ucfirst($item['key']) }}</span>
-                                    <span class="text-slate-500">{{ $item['rate'] }}%</span>
-                                </div>
-                                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                                    <div class="h-full {{ $color }}" style="width: {{ $barWidth }}%"></div>
-                                </div>
-                                <div class="text-[10px] text-slate-500 mt-1">{{ $item['overdue'] }} of {{ $item['total'] }} overdue</div>
-                            </div>
-                        @endforeach
-                    </div>
+            <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                <h2 class="text-sm font-bold text-slate-900">Operating Condition Comparison</h2>
+                <p class="mt-1 text-xs text-slate-500">
+                    Percentage difference in average measurements for failed machines compared with machines without recorded failures.
+                </p>
+                <div class="relative mt-5 h-80">
+                    <canvas id="diagnosticConditionChart"></canvas>
                 </div>
-            </div>
+            </article>
+        </div>
 
-            <div class="mt-8 grid gap-6 lg:grid-cols-2">
-                <div>
-                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Overdue by field personnel</h2>
-                    <div class="space-y-3">
-                        @foreach ($byPersonnel as $item)
-                            @php
-                                $barWidth = $item['total'] > 0 ? ($item['overdue'] / $item['total']) * 100 : 0;
-                                $color = $item['rate'] >= 50 ? 'bg-rose-500' : ($item['rate'] >= 25 ? 'bg-amber-500' : 'bg-emerald-500');
-                            @endphp
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="font-semibold text-slate-900">{{ $item['key'] ?? 'Unassigned' }}</span>
-                                    <span class="text-slate-500">{{ $item['rate'] }}%</span>
-                                </div>
-                                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                                    <div class="h-full {{ $color }}" style="width: {{ $barWidth }}%"></div>
-                                </div>
-                                <div class="text-[10px] text-slate-500 mt-1">{{ $item['overdue'] }} of {{ $item['total'] }} overdue</div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
+        <article class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Failure Rate by Machine Type</h2>
+            <p class="mt-1 text-xs text-slate-500">Comparison of recorded failures across machine product types.</p>
 
-                <div>
-                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Overdue by asset</h2>
-                    <div class="space-y-3">
-                        @foreach ($byAsset as $item)
-                            @php
-                                $barWidth = $item['total'] > 0 ? ($item['overdue'] / $item['total']) * 100 : 0;
-                                $color = $item['rate'] >= 50 ? 'bg-rose-500' : ($item['rate'] >= 25 ? 'bg-amber-500' : 'bg-emerald-500');
-                            @endphp
-                            <div>
-                                <div class="flex justify-between text-xs mb-1">
-                                    <span class="font-semibold text-slate-900">{{ $item['key'] ?? 'Unassigned' }}</span>
-                                    <span class="text-slate-500">{{ $item['rate'] }}%</span>
-                                </div>
-                                <div class="h-2 w-full bg-slate-100 rounded-full overflow-hidden">
-                                    <div class="h-full {{ $color }}" style="width: {{ $barWidth }}%"></div>
-                                </div>
-                                <div class="text-[10px] text-slate-500 mt-1">{{ $item['overdue'] }} of {{ $item['total'] }} overdue</div>
-                            </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8">
-                <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Overdue work orders</h2>
-                @if (count($overdueList) > 0)
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-50">
+            <div class="mt-4 overflow-x-auto">
+                <table class="w-full text-left text-sm">
+                    <thead class="border-b border-slate-200 text-xs uppercase text-slate-500">
+                        <tr>
+                            <th class="px-3 py-3">Machine type</th>
+                            <th class="px-3 py-3">Total records</th>
+                            <th class="px-3 py-3">Failures</th>
+                            <th class="px-3 py-3">Failure rate</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        @foreach ($failureByType as $item)
                             <tr>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Work order</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Category</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Priority</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Assigned to</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Scheduled</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Days overdue</th>
+                                <td class="px-3 py-3 font-semibold text-slate-900">{{ $item['type'] }}</td>
+                                <td class="px-3 py-3 text-slate-600">{{ number_format($item['total']) }}</td>
+                                <td class="px-3 py-3 text-slate-600">{{ number_format($item['failures']) }}</td>
+                                <td class="px-3 py-3 font-semibold text-slate-900">{{ number_format($item['rate'], 2) }}%</td>
                             </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            @foreach ($overdueList as $item)
-                                <tr>
-                                    <td class="px-4 py-3">
-                                        <span class="font-mono text-[11px] font-semibold text-slate-500">{{ $item['workOrder']->work_order_number }}</span><br>
-                                        <span class="text-xs font-semibold text-slate-900">{{ $item['workOrder']->title }}</span>
-                                    </td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $item['workOrder']->category ?? 'General' }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ ucfirst($item['workOrder']->priority) }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $item['workOrder']->assignedPersonnel?->name ?? 'Unassigned' }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $item['workOrder']->scheduled_at?->format('M j, Y') ?? '—' }}</td>
-                                    <td class="px-4 py-3 text-rose-600 font-semibold">{{ $item['daysOverdue'] }} days</td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                @else
-                    <div class="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm text-center">
-                        <p class="text-xs font-semibold text-slate-500 uppercase tracking-[.12em]">No overdue work orders</p>
-                        <p class="mt-1 text-xs text-slate-600">All open work orders are on track.</p>
-                    </div>
-                @endif
+                        @endforeach
+                    </tbody>
+                </table>
             </div>
-        </section>
-    </div>
-</div>
+        </article>
 
+        <div class="mt-6 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h2 class="text-sm font-bold text-slate-900">Diagnostic Data Notes</h2>
+            <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-600">
+                <li>Failure-cause flags may overlap, so their occurrences should not be added together as unique failed machines.</li>
+                <li>Operating-condition values compare historical averages, not live sensor readings.</li>
+                <li>These visualizations describe recorded patterns; they do not establish that a particular operating condition caused a failure.</li>
+            </ul>
+        </div>
+
+        <script type="application/json" id="diagnostic-machine-data">
+            @json($diagnosticChartData)
+        </script>
+    </section>
+</div>
+</div>
 @endsection

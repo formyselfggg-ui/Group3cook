@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Admin dashboard · DASURECO')
+@section('title', 'Admin dashboard Â· DASURECO')
 
 @section('content')
 
@@ -40,13 +40,7 @@
                 </svg>
                 Work composition
             </a>
-            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.predictive-analytics') }}">
-                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <circle cx="10" cy="10" r="7"/>
-                    <path d="M10 3l2 9m-9 2h6z"/>
-                    </svg>
-                    Outlook
-                </a>
+
             <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.diagnostic-analytics') }}">
                 <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <circle cx="12" cy="5" r="1"/>
@@ -54,6 +48,12 @@
                     <circle cx="12" cy="17" r="1"/>
                 </svg>
                 Diagnostic analytics
+            </a>
+            <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.predictive-analytics') }}">
+                <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 16V10M8 16V5M13 16V8M18 16V3"/>
+                </svg>
+                Predictive analytics
             </a>
             <a class="dashboard-section-link flex items-center gap-2 text-slate-600 hover:text-slate-900 hover:bg-slate-50" href="{{ route('admin.prescriptive-analytics') }}">
                 <svg class="size-4 shrink-0" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -96,7 +96,7 @@
             <div class="max-w-2xl">
                 <p class="admin-page-eyebrow">System administration</p>
                 <h1 class="admin-page-title">Admin overview</h1>
-                <p class="admin-page-description">Good day, {{ auth()->user()->name }}. Here’s the latest across your people and field operations.</p>
+                <p class="admin-page-description">Good day, {{ auth()->user()->name }}. Hereâ€™s the latest across your people and field operations.</p>
             </div>
             <div class="self-end md:shrink-0">
                 <p class="text-right text-sm text-slate-300">{{ now()->format('l, F j, Y') }}</p>
@@ -142,7 +142,7 @@
                 </span>
             </h2>
             <p class="admin-metric-value {{ $pendingRegistrationRequests > 0 ? 'text-amber-800' : 'text-slate-900' }}">{{ number_format($pendingRegistrationRequests) }}</p>
-            <p class="admin-metric-detail font-medium text-emerald-800 group-hover:underline">Review access requests <span aria-hidden="true">→</span></p>
+            <p class="admin-metric-detail font-medium text-emerald-800 group-hover:underline">Review access requests <span aria-hidden="true">â†’</span></p>
         </a>
         <article class="admin-surface admin-metric border-t-4 border-t-rose-300">
             <h2 class="admin-metric-label admin-summary-label">
@@ -189,7 +189,7 @@
             <article class="admin-surface admin-metric">
                 <h3 class="admin-metric-label">On-time delivery</h3>
                 <p class="admin-metric-value text-slate-900">
-                    {{ $metrics->onTimeRate() === null ? '—' : number_format($metrics->onTimeRate(), 1) }}
+                    {{ $metrics->onTimeRate() === null ? 'â€”' : number_format($metrics->onTimeRate(), 1) }}
                     @if ($metrics->onTimeRate() !== null)<span class="text-lg font-semibold text-slate-600">%</span>@endif
                 </p>
                 <p class="admin-metric-detail">Completed by the schedule</p>
@@ -197,7 +197,7 @@
             <article class="admin-surface admin-metric">
                 <h3 class="admin-metric-label">Average cycle time</h3>
                 <p class="admin-metric-value text-slate-900">
-                    {{ $metrics->averageCycleDays() === null ? '—' : number_format($metrics->averageCycleDays(), 1) }}
+                    {{ $metrics->averageCycleDays() === null ? 'â€”' : number_format($metrics->averageCycleDays(), 1) }}
                     @if ($metrics->averageCycleDays() !== null)<span class="text-lg font-semibold text-slate-600">d</span>@endif
                 </p>
                 <p class="admin-metric-detail">Raised to completed</p>
@@ -324,7 +324,7 @@
             <div class="flex flex-col justify-between gap-1 border-b border-slate-100 px-5 py-4 sm:flex-row sm:items-center sm:px-6">
                 <div>
                     <h2 id="material-risk-heading" class="text-base font-semibold tracking-tight text-slate-900">Material risk</h2>
-                    <p class="mt-1 text-xs text-slate-500">{{ number_format($materialCount) }} materials tracked · {{ number_format($assetCount) }} assets registered.</p>
+                    <p class="mt-1 text-xs text-slate-500">{{ number_format($materialCount) }} materials tracked Â· {{ number_format($assetCount) }} assets registered.</p>
                 </div>
                 <p class="text-xs font-semibold {{ $lowStockCount > 0 ? 'text-amber-800' : 'text-slate-500' }}">{{ number_format($lowStockCount) }} below reorder level</p>
             </div>
@@ -382,7 +382,7 @@
         <section id="team-composition" class="admin-surface scroll-mt-24 p-5 sm:p-6" aria-labelledby="users-by-role-heading">
             <div>
                 <h2 id="users-by-role-heading" class="text-base font-semibold tracking-tight text-slate-900">Team composition</h2>
-                <p class="mt-1 text-xs text-slate-500">Users by role · Account distribution across the team.</p>
+                <p class="mt-1 text-xs text-slate-500">Users by role Â· Account distribution across the team.</p>
             </div>
             <dl class="mt-5 grid gap-4">
                 @foreach ($roleLabels as $role => $label)
@@ -402,7 +402,7 @@
                 @endforeach
             </dl>
             <a class="mt-6 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-emerald-600" href="{{ route('admin.registration-requests') }}">
-                Manage access requests <span aria-hidden="true">→</span>
+                Manage access requests <span aria-hidden="true">â†’</span>
             </a>
         </section>
 
@@ -426,7 +426,7 @@
                                     <span class="font-semibold text-slate-900">{{ $activity->user?->name ?? 'System' }}</span>
                                     {{ \Illuminate\Support\Str::headline($activity->action) }}
                                     @if ($activity->record_type)
-                                        <span class="text-slate-500">· {{ class_basename($activity->record_type) }} #{{ $activity->record_id }}</span>
+                                        <span class="text-slate-500">Â· {{ class_basename($activity->record_type) }} #{{ $activity->record_id }}</span>
                                     @endif
                                 </p>
                                 @if ($activity->details)
@@ -435,7 +435,7 @@
                                 <time class="mt-1 block text-[10px] text-slate-600" datetime="{{ $activity->created_at?->toIso8601String() }}">
                                     {{ $activity->created_at?->diffForHumans() ?? 'Time unavailable' }}
                                     @if ($activity->created_at)
-                                        <span aria-hidden="true">·</span> {{ $activity->created_at->format('M j, g:i A') }}
+                                        <span aria-hidden="true">Â·</span> {{ $activity->created_at->format('M j, g:i A') }}
                                     @endif
                                 </time>
                             </div>
