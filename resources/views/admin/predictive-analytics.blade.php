@@ -1,6 +1,6 @@
-@extends('layouts.admin')
+﻿@extends('layouts.admin')
 
-@section('title', 'Predictive analytics · Admin · DASURECO')
+@section('title', 'Predictive analytics Â· Admin Â· DASURECO')
 
 @section('content')
 
@@ -90,133 +90,92 @@
             </nav>
         </div>
     </nav>
-
     <div class="grid min-w-0 gap-6">
         <section class="scroll-mt-24">
-            <div class="admin-page-hero admin-page-heading">
+
+            {{-- Page heading and back button --}}
+            <div class="admin-page-hero admin-page-heading flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div class="max-w-2xl">
-                    <p class="admin-page-eyebrow">Predictive analytics</p>
-                    <h1 class="admin-page-title">System-wide forecasts</h1>
-                    <p class="mt-2 text-xs text-slate-500">Forecasts based on historical work order data across all crews.</p>
+                    <p class="admin-page-eyebrow">AI4I 2020 dataset</p>
+                    <h1 class="admin-page-title">Machine Failure Analytics</h1>
+                    <p class="mt-2 text-xs text-slate-500">
+                        Historical machine operating records and failure classifications.
+                    </p>
                 </div>
+
+                <a href="{{ route('admin.dashboard') }}"
+                   class="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-700">
+                    <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17"/>
+                    </svg>
+                    Back to Admin Dashboard
+                </a>
             </div>
 
-            <div class="mt-6 grid grid-cols-2 gap-6 lg:grid-cols-4">
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">At risk of overdue</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $atRiskCount }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">{{ $highRiskCount }} high · {{ $mediumRiskCount }} medium risk</p>
+            {{-- Summary cards --}}
+            <div class="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-xs font-semibold text-slate-500">Total records</h3>
+                    <p class="mt-3 text-3xl font-semibold text-slate-900">{{ number_format($machineTotal) }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Imported machine records</p>
                 </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Crew overloaded</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $overloadedCount }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Above projected weekly capacity</p>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-xs font-semibold text-slate-500">Machine failures</h3>
+                    <p class="mt-3 text-3xl font-semibold text-rose-600">{{ number_format($machineFailures) }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Records labeled as failures</p>
                 </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
-                    <h3 class="text-xs font-semibold text-slate-500">Crew at capacity</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $atCapacityCount }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">At projected weekly capacity</p>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-xs font-semibold text-slate-500">No failure recorded</h3>
+                    <p class="mt-3 text-3xl font-semibold text-emerald-600">{{ number_format($noMachineFailures) }}</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Records without failure labels</p>
                 </article>
 
-                <article class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5 sm:col-span-2">
-                    <h3 class="text-xs font-semibold text-slate-500">Next week forecast</h3>
-                    <p class="mt-3 text-3xl font-semibold tracking-tight text-slate-900">{{ $nextWeekCompletions ?? '—' }}</p>
-                    <p class="mt-2 text-[11px] text-slate-500">Based on 6-week completion trend</p>
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-xs font-semibold text-slate-500">Failure rate</h3>
+                    <p class="mt-3 text-3xl font-semibold text-slate-900">{{ number_format($machineFailureRate, 2) }}%</p>
+                    <p class="mt-2 text-[11px] text-slate-500">Failures divided by total records</p>
                 </article>
             </div>
 
-            @if (count($atRiskList) > 0)
-                <div class="mt-8">
-                    <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Work orders at risk</h2>
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-50">
-                            <tr>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Work order</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Category</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Priority</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Assigned to</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Days elapsed</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Risk</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Projected completion</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            @foreach ($atRiskList as $risk)
-                                @php
-                                    $riskColor = match ($risk['risk']) {
-                                        'high' => 'text-rose-600 bg-rose-50/40 border-rose-200',
-                                        'medium' => 'text-amber-600 bg-amber-50/40 border-amber-200',
-                                        default => 'text-emerald-600 bg-emerald-50/40 border-emerald-200',
-                                    };
-                                @endphp
-                                <tr>
-                                    <td class="px-4 py-3">
-                                        <span class="font-mono text-[11px] font-semibold text-slate-500">{{ $risk['workOrder']->work_order_number }}</span><br>
-                                        <span class="text-xs font-semibold text-slate-900">{{ $risk['workOrder']->title }}</span>
-                                    </td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $risk['workOrder']->category ?? 'General' }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ ucfirst($risk['workOrder']->priority) }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $risk['workOrder']->assignedPersonnel?->name ?? 'Unassigned' }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $risk['daysElapsed'] }} days</td>
-                                    <td class="px-4 py-3">
-                                        <span class="inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-bold {{ $riskColor }}">{{ ucfirst($risk['risk']) }}</span>
-                                    </td>
-                                    <td class="px-4 py-3 text-slate-600">
-                                        {{ $risk['projectedCompletion']?->format('M j, Y') ?? '—' }}
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
-            @else
-                <div class="mt-8 rounded-2xl border border-slate-200 bg-white p-8 shadow-sm text-center">
-                    <p class="text-xs font-semibold text-slate-500 uppercase tracking-[.12em]">No work orders currently at risk</p>
-                    <p class="mt-1 text-xs text-slate-600">All open work orders are tracking within historical cycle-time averages.</p>
-                </div>
-            @endif
+            {{-- Chart data --}}
+            <script type="application/json" id="machine-analytics-data">
+                @json($machineChartData)
+            </script>
 
-            <div class="mt-8">
-                <h2 class="text-xs font-semibold text-slate-900 uppercase tracking-[.12em] mb-4 block">Crew capacity forecast</h2>
-                <div class="overflow-x-auto">
-                    <table class="min-w-full divide-y divide-slate-200 text-sm">
-                        <thead class="bg-slate-50">
-                            <tr>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Field personnel</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Open work orders</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Weekly capacity</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Projected load</th>
-                                <th class="px-4 py-3 text-left text-[11px] font-semibold text-slate-500 uppercase">Status</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200">
-                            @foreach ($crewForecast as $forecast)
-                                @php
-                                    $loadColor = match ($forecast['status']) {
-                                        'overloaded' => 'text-rose-600 bg-rose-50/40 border-rose-200',
-                                        'at_capacity' => 'text-amber-600 bg-amber-50/40 border-amber-200',
-                                        default => 'text-emerald-600 bg-emerald-50/40 border-emerald-200',
-                                    };
-                                @endphp
-                                <tr>
-                                    <td class="px-4 py-3">
-                                        <span class="text-xs font-semibold text-slate-900">{{ $forecast['personnel']->name }}</span><br>
-                                        <span class="text-[10px] text-slate-500">{{ $forecast['personnel']->email }}</span>
-                                    </td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $forecast['openCount'] }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $forecast['weeklyCapacity'] }}</td>
-                                    <td class="px-4 py-3 text-slate-600">{{ $forecast['projectedLoad'] }}</td>
-                                    <td class="px-4 py-3">
-                                        <span class="inline-flex items-center rounded-lg border px-2 py-0.5 text-xs font-bold {{ $loadColor }}">{{ ucfirst(str_replace('_', ' ', $forecast['status'])) }}</span>
-                                    </td>
-                                </tr>
-                            @endforeach
-                        </tbody>
-                    </table>
-                </div>
+            {{-- Charts --}}
+            <div class="mt-6 grid gap-6 lg:grid-cols-2">
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold text-slate-900">Machine failure distribution</h3>
+                    <p class="mt-1 text-xs text-slate-500">Comparison of failure and non-failure records.</p>
+                    <div class="relative mx-auto mt-5 h-72 max-w-sm">
+                        <canvas id="machineFailureChart" aria-label="Machine failure distribution chart"></canvas>
+                    </div>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h3 class="text-sm font-semibold text-slate-900">Failures by product type</h3>
+                    <p class="mt-1 text-xs text-slate-500">Number of failure records for each product type.</p>
+                    <div class="relative mt-5 h-72">
+                        <canvas id="machineTypeChart" aria-label="Failures by product type chart"></canvas>
+                    </div>
+                </article>
+
+                <article class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm lg:col-span-2">
+                    <h3 class="text-sm font-semibold text-slate-900">Recorded failure causes</h3>
+                    <p class="mt-1 text-xs text-slate-500">
+                        Counts for each failure category. A record may contain more than one failure flag.
+                    </p>
+                    <div class="relative mt-5 h-80">
+                        <canvas id="machineCauseChart" aria-label="Recorded machine failure causes chart"></canvas>
+                    </div>
+                </article>
             </div>
+
+            <p class="mt-4 text-xs leading-5 text-slate-500">
+                Dataset note: These charts summarize historical labeled records. They do not represent live machine conditions or predictions from a trained machine-learning model.
+            </p>
         </section>
     </div>
 </div>

@@ -26,7 +26,12 @@
                     </div>
                     @yield('avatar')
                     @include('partials.notification-bell')
-                    <a class="rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 @yield('workspaceProfileAction', 'border-white/15 bg-white/5 text-slate-200 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-emerald-400')" href="{{ route('profile.edit') }}">Profile settings</a>
+                    @if (auth()->check() && auth()->user()->role === 'admin')
+                        <a href="{{ route('admin.predictive-analytics') }}"
+                           class="rounded-lg border border-emerald-400/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25">
+                            Predictive Analytics
+                        </a>
+                    @endif                    <a class="rounded-lg border px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 @yield('workspaceProfileAction', 'border-white/15 bg-white/5 text-slate-200 hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-emerald-400')" href="{{ route('profile.edit') }}">Profile settings</a>
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
                         <button class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-slate-200 transition hover:border-emerald-400/40 hover:bg-white/10 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400" type="submit">Sign out</button>
@@ -39,7 +44,7 @@
             @yield('content')
         </main>
         <footer class="mx-auto max-w-7xl px-4 pb-7 text-center text-xs text-slate-500 sm:px-6 lg:px-8">
-            @yield('footer', 'DASURECO operations · Field operations workspace')
+            @yield('footer', 'DASURECO operations Â· Field operations workspace')
         </footer>
     </div>
 
